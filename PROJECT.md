@@ -2,6 +2,10 @@
 
 Dieses Projekt enthält die HTML-Folienskripte der Datenbankvorlesung. Das SQL Lab liest `slides/slides.json`, um die eingebundenen Foliensätze und ihre Reihenfolge zu bestimmen.
 
+## Git-Repository
+
+Der Projektordner `Vorlesung_html` ist die Wurzel des Git-Repositories für die Vorlesungsmaterialien und HTML-Foliensätze. Das GitHub-Repository ist [THROHoKa/THRO-INF-Material](https://github.com/THROHoKa/THRO-INF-Material). Es ist als Remote `origin` eingerichtet. Der Hauptbranch `main` verfolgt `origin/main`.
+
 ## Ordnerstruktur
 
 Jeder Foliensatz hat unter `slides/` einen eigenen Ordner mit einer `index.html`. Foliensatzspezifische Bilder und weitere Dateien werden mit diesem Ordner veröffentlicht. Die Folien verwenden relative Pfade wie `images/join-diagram.svg`, damit sich derselbe Foliensatz lokal und offline im Browser öffnen lässt.
@@ -27,6 +31,8 @@ slides/
 ```
 
 ## Gemeinsame Vorlage
+
+Farben, Layouts und Beispiele für alle Kapitel stehen in der [Folien-Design-Richtlinie](FOLIEN-DESIGN.md). Aufbau und Verhalten interaktiver SQL-Beispiele stehen in der [SQL-Stilrichtlinie](SQL-STYLE.md).
 
 Kopiere `slides/_template/` in einen eigenen Ordner unter `slides/` und ersetze den Kapiteltitel und die Beispielinhalte in `index.html`. Jede native Folie steht in einem `<template data-slide>` und erscheint in der Reihenfolge dieser Elemente. Die Vorlage enthält eine Titelfolie, eine Inhaltsfolie mit Tabelle, SQL-Code und Merksatz, eine Agenda und eine Bildergalerie.
 

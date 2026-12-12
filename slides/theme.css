@@ -589,3 +589,62 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
 .ra-slide .ra-cheatsheet { color: var(--muted); font-size: 1.85cqw; }
 
 .ra-cover h2 { font-size: 6.7cqw; max-width: 24ch; }
+
+/* SQL lab exercise */
+.native-slide .sql-demo { padding: 4.65cqw var(--slide-padding) var(--slide-padding); }
+.sql-demo h2 { margin-bottom: 1.15cqw; }
+.sql-demo .sql-demo__lead { font-size: 2.45cqw; margin: 0 0 2.5cqw; }
+.sql-demo__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: 1.3cqw;
+}
+.sql-demo__panel {
+  min-width: 0;
+  padding: 1.15cqw;
+  border: 1px solid var(--accent-border);
+  background: var(--paper);
+  font-size: 1.83cqw;
+}
+.sql-demo__label { display: block; font-size: 2.15cqw; font-weight: 720; }
+.sql-demo__label textarea {
+  display: block;
+  width: 100%;
+  margin-top: .65cqw;
+  border: 1px solid var(--line);
+  padding: .8cqw;
+  background: var(--shell);
+  color: var(--ink);
+  font: 1.58cqw/1.48 var(--mono-font);
+  resize: none;
+  white-space: pre;
+}
+.sql-demo__label textarea:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.sql-demo__actions { display: flex; flex-wrap: wrap; gap: .55cqw; margin-top: .75cqw; }
+.sql-demo__actions .button { min-height: 3.2cqw; padding: .35cqw .8cqw; font-size: 1.64cqw; }
+.sql-demo__result h3 { margin: 0 0 .65cqw; font-size: 2.15cqw; }
+.sql-demo .sql-demo__result p { margin: 0 0 .65cqw; font-size: 1.65cqw; color: var(--muted); }
+.sql-demo .sql-demo__result [data-error] { color: var(--accent-dark); font-weight: 680; overflow-wrap: anywhere; }
+.sql-demo__table { max-height: 17cqw; overflow: auto; }
+.sql-demo__table:empty { display: none; }
+.sql-demo .sql-demo__table table { margin: 0; white-space: nowrap; font-size: 1.65cqw; }
+.sql-demo .sql-demo__table :is(th, td) { padding: .45cqw .58cqw; }
+.sql-demo__table th { position: sticky; top: 0; }
+.sql-demo__null { color: var(--muted); font-style: italic; }
+.sql-demo .sql-demo__tip {
+  margin: 1.45cqw 0 0;
+  padding: .65cqw .95cqw;
+  border-inline-start: .4cqw solid var(--accent);
+  background: var(--accent-soft);
+  font-size: 1.79cqw;
+}
+@media (max-width: 650px) {
+  .script-slide .native-slide:has(.sql-demo) { aspect-ratio: auto; }
+  .script-slide .native-slide .sql-demo { position: static; padding: 1rem; }
+  .script-slide .sql-demo h2 { font-size: max(1.3rem, 5.7cqw); }
+  .script-slide .sql-demo__grid { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .script-slide .sql-demo :is(.sql-demo__lead, .sql-demo__label, h3, .sql-demo__panel,
+      .sql-demo__result p, .sql-demo__table table, .sql-demo__tip, textarea, .button) { font-size: .88rem; }
+  .script-slide .sql-demo .button { min-height: 2.3rem; padding: .3rem .6rem; }
+  .script-slide .sql-demo__table { max-height: 12rem; }
+}
