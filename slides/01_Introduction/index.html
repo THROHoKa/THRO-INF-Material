@@ -67,7 +67,7 @@
     </main>
   </div>
 </div>
-<template data-slide="1" data-title="Chapter 1 – Introduction" lang="en">
+<template data-slide="1" data-group="Foundations" data-title="Chapter 1 – Introduction" lang="en">
   <div class="slide-cover">
     <div class="slide-cover__brand">
       <img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de">
@@ -141,7 +141,455 @@
     </div>
   </article>
 </template>
-<script id="slide-data" type="application/json">[{"title":"Chapter 1 – Introduction","text":"Databases lectures\nDr Kai Höfig","links":[],"width":1920,"height":1329,"group":"Grundlagen"},{},{},{"title":"Why do we need a data model instead of using lists?","text":"","links":[],"width":1040,"height":720,"src":"original/slide-06.svg"},{"title":"Disadvantages of flat file databases","text":"  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n\nFirst name  |  Name  |  Street  |  Postcode  |  Place  |  Date of birth  |  Telephone\n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n\nFirst_name  |  Name  |  Street  |  Postcode  |  Place  |  Date_of_birth  |  Telephone\nHans  |  Huber  |  Hofstr. 4  |  83024  |  Rosenheim  |  10.10.1990  |  012-3456\nPeter  |  Petersen  |  Hofstraße 4  |  83024  |  Rosenheim  |  9.9.1965  |  9999-9999\nSusi  |  Sorglos  |  Sandstr 2  |  80801  |  Munich  |  1.1.1991  |  0177-7777\nAndrea  |  Ammer  |  Am Bach 1  |  88888  |  Ambach  |  21.12.1989  |  176462\nKlaus  |  Klammer  |  Klarastr. 9  |  83646  |  Bad Tölz  |  4.4.1984  |  08041-4444\nMark  |  Markl  |  Marktstr. 2  |  83646  |  Bad Tölz  |  3.3.1983  |  08041-3333\nGabi  |  Genau  |  Giselastr. 5  |  81888  |  Munich  |  8.8.1988  |  089-8888\n\nData redundancy: The same data is saved multiple times.\n\nInconsistency: For the same object in reality there is different (redundant) data in the database.\n\nDeletion anomaly: If Andrea is deleted, I also lose the postcode for the street.\n\nInsertion anomaly: Just saving a new street with a postcode on its own makes no sense here.\n\nUpdate anomaly: When changing Hofstraße, inconsistencies can easily arise because this is stored redundantly.","links":[],"width":1040,"height":720,"src":"original/slide-07.svg"},{"title":"Relations resolve these disadvantages","text":"Street\nHofstraße 4\nSandstr 2\nAm Bach 1\nKlarastr. 9\nMarktstr. 2\nGiselastr. 5\n\nFirst_name  |  Name  |  Date_of_birth  |  Telephone\nHans  |  Huber  |  10.10.1990  |  012-3456\nPeter  |  Petersen  |  9.9.1965  |  9999-9999\nSusi  |  Sorglos  |  1.1.1991  |  0177-7777\nAndrea  |  Ammer  |  21.12.1989  |  176462\nKlaus  |  Klammer  |  4.4.1984  |  08041-4444\nMark  |  Markl  |  3.3.1983  |  08041-3333\nGabi  |  Genau  |  8.8.1988  |  089-8888\n\nPostcode\n83024\n80801\n\nPlace\nRosenheim\nMunich\n\nThe designation of Hofstraße is always uniform, since it is only saved once.\nThe city of Rosenheim only needs to be saved once\nStreets can be added without anyone having to live there\nPeople can be deleted without losing information about the postcode\nBut:\nMultiple phone numbers still cannot be saved for one person. The success of systems is therefore linked to the skilful design of such database relations and to the respective domain. More on this later.","links":[],"width":1040,"height":720,"src":"original/slide-08.svg"},{"title":"Summary: Challenges of (relational) flat file databases","text":"Inconsistencies due to redundant storage of the same identity with different attribute values.\nForgetting changes and the resulting inconsistencies (update anomaly).\nNo central, “standardised” data storage system: each individual application must know the internal representation of the data and the location where it is stored\nEach individual application must be optimised for efficient data processing\nData is often more valuable and durable than applications, but lives “inside” the application\nMultiple users or applications cannot work on the same data in parallel without interfering with each other\nData protection and data security are not ensured\nWaste of storage space\nInsertion anomaly\nUpdate anomaly\nDeletion anomaly","links":[],"width":1040,"height":720,"src":"original/slide-09.svg"},{"title":"Objectives and challenges of DBS","text":"Efficient management of very large volumes of data\n How can huge volumes of data (terabytes) be processed efficiently?\nParallel access of multiple users to the data\n How can many users (>10,000) work with the data at the same time?\nEnsuring data independence\n How do you organise (model and use) data?\nEnsuring data protection and data security\n How is data stored reliably in the long term?\n How do you control the access?","links":[],"width":1040,"height":720,"src":"original/slide-10.svg"},{"title":"Is it good to have one data model?","text":"","links":[],"width":1040,"height":720,"src":"original/slide-11.svg"},{"title":"Schema architecture introduction","text":"At the different levels of a database-based system, the data is available in different representations and extracts.\nThis type of purpose-related form of data representation is called a schema, which does not mean the data itself (instance).\nExample: the manufacturer Xoco produces many types of chocolate bars from individual ingredients (beans, butter, sugar, etc.).\nWhat does the data look like \nin the individual schemas?\n\nProduction system\n\nOrdering system\n\nDatabase\nDBMS\n\nInternal\nschemas\n\nConceptual\nschemas\n\nexternal schemas","links":[],"width":1040,"height":720,"src":"original/slide-12.svg","group":"Schemaarchitektur"},{"title":"External schemas","text":"(External) schema\nfor the production\nsystem\n(External) schema for\nthe ordering system\n\nName  |  Ingredients  |  Temperature  |  Stirring_time\nAcapulco dark  |  30% Criollo Venezuela / 20% Nacional Ecuador / 48% sugar / 2% vanilla  |  76 degrees  |  90hrs\nCriollo Venezuela 80%  |  80% Criollo Venezuela / 20% sugar  |  77 degrees  |  80hrs\nDark milk  |  35% Arriba Venezuela / 65% sugar  |  78 degrees  |  30hrs\n\nName  |  Cocoa  |  Price  |  Delivery_time\nAcapulco dark  |  50%  |  2.22 EUR  |  24hrs\nCriollo Venezuela 80%  |  80%  |  5.30 EUR  |  48hrs\nDark milk  |  35%  |  1.50 EUR  |  12hrs","links":[],"width":1040,"height":720,"src":"original/slide-13.svg"},{"title":"Conceptual schema – representation in tables (relations)","text":"SNo.  |  ANo.  |  Proportion\n1001  |  2001  |  30%\n1001  |  2002  |  20%\n1001  |  2005  |  48%\n1001  |  2004  |  2%\n1002  |  2001  |  80%\n1002  |  2005  |  20%\n1003  |  2003  |  35%\n1003  |  2005  |  65%\n\nSNo.  |  Name  |  Temperature  |  Stirring_time  |  Price  |  Delivery_time\n1001  |  Acapulco dark  |  76 degrees  |  90hrs  |  2.22 EUR  |  24hrs\n1002  |  Criollo Venezuela 80%  |  77 degrees  |  80hrs  |  5.30 EUR  |  48hrs\n1003  |  Dark milk  |  78 degrees  |  30hrs  |  1.50 EUR  |  12hrs\n\nANo.  |  Name  |  IsCocoa\n2001  |  Criollo Venezuela  |  True\n2002  |  Nacional Ecuador  |  True\n2003  |  Arriba Venezuela  |  True\n2004  |  Vanilla  |  False\n2005  |  Sugar  |  False","links":[],"width":1040,"height":720,"src":"original/slide-14.svg"},{"title":"Internal schema – internal organisation of the data","text":"1000          2000          3000\n\n1000          1200          1600\n\n…\n\n…\n\n…\n\n1001 | Acapulco dark | 76 degrees | 90hrs | 2.22 EUR | 24hrs\n\n…\n\n1002 | Criollo Venezuela 80% | 77 degrees | 80hrs | 5.30 EUR | 48hrs\n…\n…\n…\n\nTree structure for efficient access\n\nSome data sets (records) in the tree\n\nOverflow area","links":[],"width":1040,"height":720,"src":"original/slide-15.svg"},{"title":"Schema architecture - general","text":"Internal\nschema\n\nConceptual\nschema\n\nExternal\nschema 1\n\nExternal\nschema n\n\n…\n\nData representation\n\nQuery processing","links":[],"width":1040,"height":720,"src":"original/slide-16.svg","transitionGroup":"schema-architecture"},{"title":"Schema architecture - general","text":"Internal\nschema\n\nConceptual\nschema\n\nExternal\nschema 1\n\nExternal\nschema n\n\n…\n\nData representation\n\nQuery processing","links":[],"width":1040,"height":720,"src":"original/slide-17.svg","transitionGroup":"schema-architecture"},{"title":"Schema architecture - general","text":"Internal\nschema\n\nConceptual\nschema\n\nExternal\nschema 1\n\nExternal\nschema n\n\n…\n\nData representation\n\nQuery processing","links":[],"width":1040,"height":720,"src":"original/slide-18.svg","transitionGroup":"schema-architecture"},{"title":"Schema architecture – general – with example","text":"Internal\nschema\n\nConceptual\nschema\n\nExternal\nschema 1\n\nExternal\nschema n\n\n…\n\nData representation\n\nQuery processing","links":[],"width":1040,"height":720,"src":"original/slide-19.svg","transitionGroup":"schema-architecture"},{"title":"Schema architecture","text":"Separation of schema – instance\nSchema (metadata, data descriptions)\nInstance (user data, database status or version)\nSchema architecture describes the relationship between\nconceptual schema (result of data definition)\ninternal schema (definition of file organisations and access paths)\nexternal schema (result of view definition)\napplication programmes (result of application programming)\nDatabase schema: internal + conceptual + external schemas\nDBMS generally have two types of commands (“languages”)\nDDL (Data Definition Language)  changes to schema (structure)\nDML (Data Manipulation Language)  changes to content (data sets)","links":[],"width":1040,"height":720,"src":"original/slide-20.svg"},{"title":"Data independence. Why?","text":"","links":[],"width":1040,"height":720,"src":"original/slide-21.svg","group":"Datenunabhängigkeit"},{"title":"Data independence","text":"Stability of the user interface against changes\nphysical: changes to file organisations and access paths do not have any effect on the conceptual schema (access, location, scaling and migration transparency)\nlogical: changes to the conceptual schema and certain external schemas do not have any effect on other external schemas and other application programmes\nPossible impact of changes to the conceptual schema:\nExternal schemas may be affected (change of attributes)\nApplication programmes may be affected (recompiling the application programmes, changes may be necessary)\nHowever, required changes are detected and monitored by the DBMS","links":[],"width":1040,"height":720,"src":"original/slide-22.svg"},{"title":"Application architectures (1)","text":"The architecture of database applications is typically based on the client-server model: server = database system\n\nClient\n(service user)\nHere: application programmes\n\nServer\n(service provider, provider)\nHere: database system\n\n1. Query\n\n3. Response\n\n2. Processing","links":[],"width":1040,"height":720,"src":"original/slide-23.svg","group":"Anwendungs- und Systemarchitektur"},{"title":"Application architectures (2)","text":"Separation of the functionalities of an application\nPresentation: presentation and user interaction\nLogic: application logic (“business” logic)\nDatabase interface: store, query, …\n\nClient\n\nDatabase server\n\nPresentation\n\nLogic\n\nDB interface\n\n2-tier architecture\n\nClient\nDatabase server\nPresentation\n3-tier architecture\nApplication server\nLogic\nDB interface\n\nTransparency","links":[],"width":1040,"height":720,"src":"original/slide-24.svg"},{"title":"Why do we use a tier-architecture?","text":"","links":[],"width":1040,"height":720,"src":"original/slide-25.svg"},{"title":"System architectures","text":"Description of the components of a database system\nStandardisation of interfaces between components\nArchitecture proposed standards\nANSI-SPARC Architecture  three-level architecture (1978)\nANSI: American National Standards Institute\nSPARC: Standards Planning and Requirement Committee\nEssentially a refinement of the 3-level architecture presented\nInternal level / refined operating system\nMore interactive and programming components\nInterfaces are designated and standardised\nFive-tier architecture (1987)\nDescribes transformation step in detail\nPresented as part of IBM's “System R” DBMS prototype\nEach DBMS has its own architecture, often similar to the architecture proposed standards","links":[],"width":1040,"height":720,"src":"original/slide-26.svg"},{"title":"Example: Architecture of MySQL (simplified)","text":"Simplified image based on: R. Bannon et al.: MySQL Conceptual Architecture\n\nDatabase,\nData Dictionary,\nIndexes,\nLog Files, etc\n\nMain Memory\n\nStorage Manager\n\nBuffer Manager\n\nResource Manager\n\nStorage Management\n\nTransaction Management\n\nRecovery Management\n\nConcurrency-Control Manager\n\nTransaction Manager\n\nLog Manager\n\nRecovery Manager\n\nQuery Processor\n\nDML \nPre-Compiler\n\nDDL compiler\n\nQuery Parser\n\nQuery Preprocessor\n\nSecurity/Integration Manager\n\nQuery Optimizer\n\nExecution Engine\n\nadmin\n\nclient","links":[],"width":1040,"height":720,"src":"original/slide-27.svg"},{"title":"Some specific systems","text":"(Object-)Relational DBMS\nOracle, IBM DB2, Microsoft SQL, MS Access\nMySQL (www.mysql.org), PostgreSQL (www.postgresql.org),\nIngres (www.ingres.com), FireBird (www.firebirdsql.org)\nCoreData (iOS), SQLite (Android)\nObject-oriented DBMS\nPoet, Versant, ObjectStore\nXML-DBMS\nTamino (Software AG), eXcelon","links":[{"label":"www.firebirdsql.org","url":"http://www.firebirdsql.org/"}],"width":1040,"height":720,"src":"original/slide-28.svg"},{"title":"The term data model","text":"A data model (also called a database model) specifies...\n1) Static properties: structure of the data\nObjects\nRelationships\nExamples: as graphs, in relations, as objects, as key-value pairs, …\n2) Dynamic properties: operations\nQuery operations (queries) and change operations\nRelationships between operations\nExample: “Give me all customers who ordered something in the last quarter”\n3) Integrity conditions (constraints): conditions for\nObjects\nOperations\nExamples: values of the “age” attribute must be between 1 and 150","links":[],"width":1040,"height":720,"src":"original/slide-29.svg","group":"Datenmodelle und Diskussion"},{"title":"Examples of data models","text":"Design models: data models for designing DBs\nER model (entity-relationship model)\nUML (Unified Modeling Language)\nImplementation models: data models for implementing DBs\nRelational model\nHierarchical model  legacy databases\nNetwork model  legacy databases\nNewer data models for specific applications\nObject-oriented model\nKey-value stores\nGraph databases","links":[],"width":1040,"height":720,"src":"original/slide-30.svg"},{"title":"Discussion","text":"What is a database and what is the motivation to use it?\nWhat are the advantages of data storage in relations?\nWhat is meant by the schema architecture?\nWhat are the architectural patterns for databases and what are they good for?\nWhat is meant by a data model?","links":[],"width":1040,"height":720,"src":"original/slide-31.svg"}]</script>
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Disadvantages of flat-file databases</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Address list <span class="ra-counter" aria-hidden="true">3</span></caption><thead><tr><th scope="col">First_name</th><th scope="col">Name</th><th scope="col">Street</th><th scope="col">Postcode</th><th scope="col">Place</th><th scope="col">Date_of_birth</th><th scope="col">Telephone</th></tr></thead><tbody>
+  <tr><td>Hans</td><td>Huber</td><td class=ra-cell-mark>Hofstr. 4<span class="ra-counter" aria-hidden="true">4</span></td><td>83024</td><td class=ra-cell-mark>Rosenheim<span class="ra-counter" aria-hidden="true">1</span></td><td>10.10.1990</td><td>012-3456</td></tr>
+  <tr><td>Peter</td><td>Petersen</td><td class=ra-cell-mark>Hofstraße 4<span class="ra-counter" aria-hidden="true">2</span></td><td class=ra-cell-mark>83024<span class="ra-counter" aria-hidden="true">1</span></td><td>Rosenheim</td><td>9.9.1965</td><td>9999-9999</td></tr>
+  <tr><td>Susi</td><td>Sorglos</td><td>Sandstr 2</td><td>80801</td><td>Munich</td><td>1.1.1991</td><td>0177-7777</td></tr>
+  <tr><td>Andrea</td><td>Ammer</td><td>Am Bach 1</td><td class=ra-cell-mark>88888<span class="ra-counter" aria-hidden="true">5</span></td><td>Ambach</td><td>21.12.1989</td><td>176462</td></tr>
+  <tr><td>Klaus</td><td>Klammer</td><td>Klarastr. 9</td><td>83646</td><td>Bad Tölz</td><td>4.4.1984</td><td>08041-4444</td></tr>
+  <tr><td>Mark</td><td>Markl</td><td>Marktstr. 2</td><td>83646</td><td>Bad Tölz</td><td>3.3.1983</td><td>08041-3333</td></tr>
+  <tr><td>Gabi</td><td>Genau</td><td>Giselastr. 5</td><td>81888</td><td>Munich</td><td>8.8.1988</td><td>089-8888</td></tr>
+</tbody></table></div>
+<dl class="intro-callouts"><div><dt><span class="ra-counter" aria-hidden="true">1</span> Data redundancy</dt><dd>The same address is stored for multiple people.</dd></div><div><dt><span class="ra-counter" aria-hidden="true">2</span> Inconsistency</dt><dd>“Hofstr. 4” and “Hofstraße 4” name the same address.</dd></div><div><dt><span class="ra-counter" aria-hidden="true">3</span> Insertion anomaly</dt><dd>A new street and postcode need a person’s row.</dd></div><div><dt><span class="ra-counter" aria-hidden="true">4</span> Update anomaly</dt><dd>An address change has to be made in every copy.</dd></div><div><dt><span class="ra-counter" aria-hidden="true">5</span> Deletion anomaly</dt><dd>Deleting Andrea also removes her street’s postcode.</dd></div></dl>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Relations resolve these disadvantages</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="intro-related"><div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Person</caption><thead><tr><th scope="col">First name</th><th scope="col">Name</th><th scope="col">Birth date</th><th scope="col">Telephone</th><th scope="col" class="ra-cell-mark">Street<span class="ra-chip">FK</span></th></tr></thead><tbody>
+  <tr><td>Hans</td><td>Huber</td><td>10.10.1990</td><td>012-3456</td><td class=ra-cell-mark>S1</td></tr>
+  <tr><td>Peter</td><td>Petersen</td><td>9.9.1965</td><td>9999-9999</td><td class=ra-cell-mark>S1</td></tr>
+  <tr><td>Susi</td><td>Sorglos</td><td>1.1.1991</td><td>0177-7777</td><td class=ra-cell-mark>S2</td></tr>
+  <tr><td>Andrea</td><td>Ammer</td><td>21.12.1989</td><td>176462</td><td class=ra-cell-mark>S3</td></tr>
+  <tr><td>Klaus</td><td>Klammer</td><td>4.4.1984</td><td>08041-4444</td><td class=ra-cell-mark>S4</td></tr>
+  <tr><td>Mark</td><td>Markl</td><td>3.3.1983</td><td>08041-3333</td><td class=ra-cell-mark>S5</td></tr>
+  <tr><td>Gabi</td><td>Genau</td><td>8.8.1988</td><td>089-8888</td><td class=ra-cell-mark>S6</td></tr>
+</tbody></table></div><div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Street</caption><thead><tr><th scope="col" class="ra-cell-mark">ID<span class="ra-chip">PK</span></th><th scope="col">Street</th><th scope="col" class="ra-cell-mark">Code<span class="ra-chip">FK</span></th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>S1</td><td>Hofstraße 4</td><td class=ra-cell-mark>83024</td></tr>
+  <tr><td class=ra-cell-mark>S2</td><td>Sandstr 2</td><td class=ra-cell-mark>80801</td></tr>
+  <tr><td class=ra-cell-mark>S3</td><td>Am Bach 1</td><td class=ra-cell-mark>88888</td></tr>
+  <tr><td class=ra-cell-mark>S4</td><td>Klarastr. 9</td><td class=ra-cell-mark>83646</td></tr>
+  <tr><td class=ra-cell-mark>S5</td><td>Marktstr. 2</td><td class=ra-cell-mark>83646</td></tr>
+  <tr><td class=ra-cell-mark>S6</td><td>Giselastr. 5</td><td class=ra-cell-mark>81888</td></tr>
+</tbody></table></div><div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Postcode</caption><thead><tr><th scope="col" class="ra-cell-mark">Code<span class="ra-chip">PK</span></th><th scope="col" class="ra-cell-mark">Place ID<span class="ra-chip">FK</span></th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>83024</td><td class=ra-cell-mark>P1</td></tr>
+  <tr><td class=ra-cell-mark>80801</td><td class=ra-cell-mark>P2</td></tr>
+  <tr><td class=ra-cell-mark>88888</td><td class=ra-cell-mark>P3</td></tr>
+  <tr><td class=ra-cell-mark>83646</td><td class=ra-cell-mark>P4</td></tr>
+  <tr><td class=ra-cell-mark>81888</td><td class=ra-cell-mark>P2</td></tr>
+</tbody></table></div><div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Place</caption><thead><tr><th scope="col" class="ra-cell-mark">ID<span class="ra-chip">PK</span></th><th scope="col">Place</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>P1</td><td>Rosenheim</td></tr>
+  <tr><td class=ra-cell-mark>P2</td><td>Munich</td></tr>
+  <tr><td class=ra-cell-mark>P3</td><td>Ambach</td></tr>
+  <tr><td class=ra-cell-mark>P4</td><td>Bad Tölz</td></tr>
+</tbody></table></div></div>
+<div class="ra-route"><span>Person.Street → Street.ID</span><b aria-hidden="true">→</b><span>Street.Code → Postcode.Code</span><b aria-hidden="true">→</b><span>Postcode.Place ID → Place.ID</span></div>
+<ul class="intro-exact-list"><li>The designation of Hofstraße is always uniform, since it is only saved once.</li><li>The city of Rosenheim only needs to be saved once</li><li>Streets can be added without anyone having to live there</li><li>People can be deleted without losing information about the postcode</li></ul>
+<p class="ra-note intro-footnote">Multiple phone numbers still cannot be saved for one person. The success of systems is therefore linked to the skilful design of such database relations and to the respective domain. More on this later.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Objectives and challenges of database systems</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Efficient data management</h3><p>How can a system process terabytes of data efficiently?</p></section>
+<section class="ra-card"><h3>Concurrent access</h3><p>How can more than 10,000 users work with the same data at once?</p></section>
+</div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Data independence</h3><p>How can the model and the use of data remain independent of storage choices?</p></section>
+<section class="ra-card"><h3>Data protection and security</h3><p>How is data stored reliably over time, and how is access controlled?</p></section>
+</div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en" data-group="Schema architecture">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Schema architecture introduction</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<p class="ra-note">Xoco makes chocolate bars from ingredients such as cocoa beans, sugar and vanilla. Production and ordering use the same underlying data.</p>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Production system</h3><p>Ingredients, quantities, temperatures and stirring times.</p></section>
+<section class="ra-card"><h3>Ordering system</h3><p>Cocoa percentages, prices and delivery times.</p></section>
+</div>
+<div class="ra-route"><span>External views</span><b aria-hidden="true">→</b><span>Conceptual schema</span><b aria-hidden="true">→</b><span>Internal schema</span></div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Schema</h3><p>Describes how the data is organised or presented.</p></section>
+<section class="ra-card"><h3>Instance</h3><p>The data currently stored under that description.</p></section>
+</div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>External schemas</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="ra-table-frame intro-external"><table class="ra-table ra-table--compact"><caption>Production view</caption><thead><tr><th scope="col">Name</th><th scope="col">Ingredients</th><th scope="col">Temperature</th><th scope="col">Stirring time</th></tr></thead><tbody>
+  <tr><td>Acapulco dark</td><td><span class="intro-table-line">30% Criollo Venezuela</span><span class="intro-table-line">20% Nacional Ecuador</span><span class="intro-table-line">48% sugar</span><span class="intro-table-line">2% vanilla</span></td><td>76 degrees</td><td>90hrs</td></tr>
+  <tr><td>Criollo Venezuela 80%</td><td><span class="intro-table-line">80% Criollo Venezuela</span><span class="intro-table-line">20% sugar</span></td><td>77 degrees</td><td>80hrs</td></tr>
+  <tr><td>Dark milk</td><td><span class="intro-table-line">35% Arriba Venezuela</span><span class="intro-table-line">65% sugar</span></td><td>78 degrees</td><td>30hrs</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Ordering view</caption><thead><tr><th scope="col">Name</th><th scope="col">Cocoa</th><th scope="col">Price</th><th scope="col">Delivery time</th></tr></thead><tbody>
+  <tr><td>Acapulco dark</td><td>50%</td><td>2.22 EUR</td><td>24hrs</td></tr>
+  <tr><td>Criollo Venezuela 80%</td><td>80%</td><td>5.30 EUR</td><td>48hrs</td></tr>
+  <tr><td>Dark milk</td><td>35%</td><td>1.50 EUR</td><td>12hrs</td></tr>
+</tbody></table></div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Conceptual schema · Relations and keys</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Chocolate products</caption><thead><tr><th scope="col" class="ra-cell-mark">SNo<span class="ra-chip">PK</span></th><th scope="col">Name</th><th scope="col">Temperature</th><th scope="col">Stirring time</th><th scope="col">Price</th><th scope="col">Delivery time</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>1001</td><td>Acapulco dark</td><td>76 degrees</td><td>90hrs</td><td>2.22 EUR</td><td>24hrs</td></tr>
+  <tr><td class=ra-cell-mark>1002</td><td>Criollo Venezuela 80%</td><td>77 degrees</td><td>80hrs</td><td>5.30 EUR</td><td>48hrs</td></tr>
+  <tr><td class=ra-cell-mark>1003</td><td>Dark milk</td><td>78 degrees</td><td>30hrs</td><td>1.50 EUR</td><td>12hrs</td></tr>
+</tbody></table></div>
+<div class="ra-layout ra-layout--two">
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Ingredients</caption><thead><tr><th scope="col" class="ra-cell-mark">ANo<span class="ra-chip">PK</span></th><th scope="col">Name</th><th scope="col">Is cocoa</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>2001</td><td>Criollo Venezuela</td><td>True</td></tr>
+  <tr><td class=ra-cell-mark>2002</td><td>Nacional Ecuador</td><td>True</td></tr>
+  <tr><td class=ra-cell-mark>2003</td><td>Arriba Venezuela</td><td>True</td></tr>
+  <tr><td class=ra-cell-mark>2004</td><td>Vanilla</td><td>False</td></tr>
+  <tr><td class=ra-cell-mark>2005</td><td>Sugar</td><td>False</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Recipe composition</caption><thead><tr><th scope="col" class="ra-cell-mark">SNo<span class="ra-chip">PK</span><span class="ra-chip">FK</span></th><th scope="col" class="ra-cell-mark">ANo<span class="ra-chip">PK</span><span class="ra-chip">FK</span></th><th scope="col">Proportion</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>1001</td><td class=ra-cell-mark>2001</td><td>30%</td></tr>
+  <tr><td class=ra-cell-mark>1001</td><td class=ra-cell-mark>2002</td><td>20%</td></tr>
+  <tr><td class=ra-cell-mark>1001</td><td class=ra-cell-mark>2005</td><td>48%</td></tr>
+  <tr><td class=ra-cell-mark>1001</td><td class=ra-cell-mark>2004</td><td>2%</td></tr>
+  <tr><td class=ra-cell-mark>1002</td><td class=ra-cell-mark>2001</td><td>80%</td></tr>
+  <tr><td class=ra-cell-mark>1002</td><td class=ra-cell-mark>2005</td><td>20%</td></tr>
+  <tr><td class=ra-cell-mark>1003</td><td class=ra-cell-mark>2003</td><td>35%</td></tr>
+  <tr><td class=ra-cell-mark>1003</td><td class=ra-cell-mark>2005</td><td>65%</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-link"><b>Recipe.SNo → Product.SNo</b><span aria-hidden="true">·</span><b>Recipe.ANo → Ingredient.ANo</b></p>
+<p class="intro-footnote">The pair (SNo, ANo) identifies a recipe row; both attributes also reference their parent relations.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Internal schema · How data is organised</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Search tree</h3><div class="intro-tree">
+      <div class="intro-tree-node">1000 <span>2000</span> 3000</div>
+      <div class="intro-tree-down" aria-hidden="true">↓</div>
+      <div class="intro-tree-branches">
+        <div><p class="intro-tree-node">…</p></div>
+        <div><p class="intro-tree-node intro-tree-node--selected">1000 · 1200 · 1600</p></div>
+        <div><p class="intro-tree-node">…</p></div>
+      </div>
+    </div></section>
+<section class="ra-card"><h3>Access path</h3><p>For key 1001, follow the branch between 1000 and 1200 to reach the record.</p></section>
+</div>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Records in the tree</caption><thead><tr><th scope="col" class="ra-cell-mark">SNo<span class="ra-chip">PK</span></th><th scope="col">Name</th><th scope="col">Temperature</th><th scope="col">Stirring time</th><th scope="col">Price</th><th scope="col">Delivery</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>1001</td><td>Acapulco dark</td><td>76 degrees</td><td>90hrs</td><td>2.22 EUR</td><td>24hrs</td></tr>
+  <tr><td class=ra-cell-mark>1002</td><td>Criollo Venezuela 80%</td><td>77 degrees</td><td>80hrs</td><td>5.30 EUR</td><td>48hrs</td></tr>
+</tbody></table></div>
+<p class="ra-note intro-footnote"><strong>Overflow area</strong> · Additional records can be kept outside the node and reached through its reference.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Schema architecture · From views to storage</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<p class="ra-note ra-small"><strong>Query processing ↓</strong> from view to storage &nbsp;·&nbsp; <strong>Data representation ↑</strong> from storage to view</p>
+<div class="intro-schema-build"><div class="intro-schema-row"><div class="intro-schema-layer"><h3>External</h3><p>Views for applications</p></div><div class="intro-schema-example" data-reveal-step="1"><div class="ra-layout ra-layout--two">
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Production</caption><thead><tr><th scope="col">Product</th><th scope="col">Temperature</th></tr></thead><tbody>
+  <tr><td>Acapulco dark</td><td>76 degrees</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Ordering</caption><thead><tr><th scope="col">Product</th><th scope="col">Price</th></tr></thead><tbody>
+  <tr><td>Acapulco dark</td><td>2.22 EUR</td></tr>
+</tbody></table></div>
+</div></div></div><div class="intro-schema-row"><div class="intro-schema-layer"><h3>Conceptual</h3><p>Relations and keys</p></div><div class="intro-schema-example" data-reveal-step="2"><div class="ra-layout ra-layout--three">
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Product</caption><thead><tr><th scope="col" class="ra-cell-mark">SNo<span class="ra-chip">PK</span></th><th scope="col">Name</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>1001</td><td>Acapulco dark</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Composition</caption><thead><tr><th scope="col" class="ra-cell-mark">SNo<span class="ra-chip">FK</span></th><th scope="col" class="ra-cell-mark">ANo<span class="ra-chip">FK</span></th><th scope="col">Share</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>1001</td><td class=ra-cell-mark>2001</td><td>30%</td></tr>
+</tbody></table></div>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Ingredient</caption><thead><tr><th scope="col" class="ra-cell-mark">ANo<span class="ra-chip">PK</span></th><th scope="col">Name</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>2001</td><td>Criollo Venezuela</td></tr>
+</tbody></table></div>
+</div></div></div><div class="intro-schema-row"><div class="intro-schema-layer"><h3>Internal</h3><p>Storage and access</p></div><div class="intro-schema-example" data-reveal-step="3"><div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Index and record</h3><p><strong>Index page</strong> · 1000 → 1200 → 1600</p><p><strong>Data record</strong> · 1001, Acapulco dark</p></section>
+<section class="ra-card"><h3>Storage</h3><p>Index pages and file organisation support access to records.</p></section>
+</div></div></div></div>
+<div class="intro-stage-controls" data-reveal-controls hidden>
+      <span data-reveal-status role="status"></span>
+      <button class="button" type="button" data-reveal-previous>Previous example</button>
+      <button class="button next" type="button" data-reveal-next>Next example</button>
+    </div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Schema architecture</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Schema</h3><p>The definition and metadata at a given level.</p></section>
+<section class="ra-card"><h3>Instance</h3><p>The user data stored at a particular point in time.</p></section>
+</div>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>External</h3><p>Application programs use views that expose the data they need.</p></section>
+<section class="ra-card"><h3>Conceptual</h3><p>Data definitions describe the common logical structure.</p></section>
+<section class="ra-card"><h3>Internal</h3><p>File organisations and access paths describe physical storage.</p></section>
+</div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>DDL</h3><code>CREATE TABLE Product (SNo INT);</code></section>
+<section class="ra-card"><h3>DML</h3><code>INSERT INTO Product VALUES (1001);</code></section>
+</div>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en" data-group="Data independence">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Data independence</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<p class="ra-note">A change at one level should have as little effect as possible on the levels above it.</p>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Physical independence</h3><p>Add an index or change a file layout. The conceptual Product relation and the application’s query can stay the same.</p></section>
+<section class="ra-card"><h3>Logical independence</h3><p>Split a product relation or add attributes. A compatible view can preserve the interface used by existing applications.</p></section>
+</div>
+<p class="ra-muted">A change that affects exposed attributes can still require changes to a view or application.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en" data-group="Application and system architecture">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Application architectures (1) · Two tiers</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="intro-wire"><div class="intro-wire-node"><span class="intro-node-icon intro-node-icon--client" aria-hidden="true"></span><h3>Client</h3><p>User interface and application logic</p></div><div class="intro-wire-arrow"><span aria-hidden="true">→</span>1 · SQL query<span aria-hidden="true">←</span>3 · Result rows</div><div class="intro-wire-node"><img src="images/database.png" width="178" height="233" alt=""><h3>Database server</h3><p>2 · Parse, optimise and execute</p></div></div>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>1 · Client sends SQL</h3><pre class="ra-code intro-app-query"><code>SELECT Name, Price
+FROM Product
+WHERE Price &lt; 3.00
+ORDER BY Price;</code></pre></section>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>3 · Database returns rows</caption><thead><tr><th scope="col">Name</th><th scope="col">Price</th></tr></thead><tbody>
+  <tr><td>Dark milk</td><td>1.50 EUR</td></tr>
+  <tr><td>Acapulco dark</td><td>2.22 EUR</td></tr>
+</tbody></table></div>
+</div>
+<p class="ra-note">The client connects to the database server directly.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Application architectures (2) · Three tiers</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<div class="intro-wire intro-wire--three"><div class="intro-wire-node"><span class="intro-node-icon intro-node-icon--client" aria-hidden="true"></span><h3>Client</h3><p>Presentation</p></div><div class="intro-wire-arrow"><span aria-hidden="true">→</span>HTTP request<span aria-hidden="true">←</span>JSON response</div><div class="intro-wire-node"><span class="intro-node-icon intro-node-icon--server" aria-hidden="true"></span><h3>Application server</h3><p>Business logic and SQL driver</p></div><div class="intro-wire-arrow"><span aria-hidden="true">→</span>SQL + parameter<span aria-hidden="true">←</span>Result rows</div><div class="intro-wire-node"><img src="images/database.png" width="178" height="233" alt=""><h3>Database server</h3><p>Query execution</p></div></div>
+<div class="intro-messages"><div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Browser ↔ app</h3><pre class="ra-code intro-app-query"><code>GET /products?priceLt=3.00
+
+200 OK
+[
+  {&quot;name&quot;:&quot;Dark milk&quot;,
+   &quot;price&quot;:1.50},
+  {&quot;name&quot;:&quot;Acapulco dark&quot;,
+   &quot;price&quot;:2.22}
+]</code></pre></section>
+<section class="ra-card"><h3>App ↔ database</h3><pre class="ra-code intro-app-query"><code>SELECT Name, Price
+FROM Product
+WHERE Price &lt; @maxPrice
+ORDER BY Price;
+
+Parameter: 3.00</code></pre></section>
+<section class="ra-card"><h3>Database result</h3><div class="ra-table-frame "><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Name</th><th scope="col">Price</th></tr></thead><tbody>
+  <tr><td>Dark milk</td><td>1.50 EUR</td></tr>
+  <tr><td>Acapulco dark</td><td>2.22 EUR</td></tr>
+</tbody></table></div></section>
+</div></div>
+<p class="ra-note intro-footnote">The application server binds the query parameter, receives the rows and serialises them as JSON.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more intro-engine">
+    <h2>Microsoft SQL Server · T-SQL architecture</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<section class="ra-card"><h3 class="intro-arch-title"><img src="images/logos/sqlserver.svg" alt="">SQL Server Database Engine</h3><p>A simplified view of the path from a client query to the returned rows.</p></section>
+<div class="ra-route"><span>Client driver</span><b aria-hidden="true">→</b><span>TDS connection</span><b aria-hidden="true">→</b><span>Relational engine ↔ Storage engine</span></div>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>1 · Request</h3><p>The driver sends a T-SQL request over TDS.</p></section>
+<section class="ra-card"><h3>2 · Query processing</h3><p>The relational engine parses and optimises the statement, then runs the execution plan.</p></section>
+<section class="ra-card"><h3>3 · Storage and durability</h3><p>The storage engine reads pages through the buffer pool. The transaction log records changes for recovery.</p></section>
+</div>
+<div class="ra-layout ra-layout--two">
+<pre class="ra-code intro-app-query"><code>SELECT Name, Price
+FROM dbo.Product
+WHERE Price &lt; @maxPrice
+ORDER BY Price;</code></pre>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Result</caption><thead><tr><th scope="col">Name</th><th scope="col">Price</th></tr></thead><tbody>
+  <tr><td>Dark milk</td><td>1.50 EUR</td></tr>
+  <tr><td>Acapulco dark</td><td>2.22 EUR</td></tr>
+</tbody></table></div>
+</div>
+<p class="intro-source"><a href="https://learn.microsoft.com/en-us/sql/relational-databases/query-processing-architecture-guide?view=sql-server-ver17" target="_blank" rel="noopener noreferrer">Query processing</a> · <a href="https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-log-architecture-and-management-guide?view=sql-server-ver17" target="_blank" rel="noopener noreferrer">Transaction log</a></p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more intro-engine">
+    <h2>PostgreSQL · Architecture</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<section class="ra-card"><h3 class="intro-arch-title"><img src="images/logos/postgresql.svg" alt="">PostgreSQL server</h3><p>The same query path, shown with PostgreSQL’s process model.</p></section>
+<div class="ra-route"><span>Client driver</span><b aria-hidden="true">→</b><span>PostgreSQL protocol</span><b aria-hidden="true">→</b><span>Session backend ↔ Storage</span></div>
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>1 · Request</h3><p>The server accepts the connection and assigns a backend process to the session.</p></section>
+<section class="ra-card"><h3>2 · Query processing</h3><p>The backend parses, rewrites, plans and executes the query, then returns its rows.</p></section>
+<section class="ra-card"><h3>3 · Storage and durability</h3><p>Shared buffers cache pages. Write-ahead logging (WAL) supports crash recovery.</p></section>
+</div>
+<div class="ra-layout ra-layout--two">
+<pre class="ra-code intro-app-query"><code>SELECT name, price
+FROM product
+WHERE price &lt; $1
+ORDER BY price;</code></pre>
+<div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Result</caption><thead><tr><th scope="col">Name</th><th scope="col">Price</th></tr></thead><tbody>
+  <tr><td>Dark milk</td><td>1.50 EUR</td></tr>
+  <tr><td>Acapulco dark</td><td>2.22 EUR</td></tr>
+</tbody></table></div>
+</div>
+<p class="intro-source"><a href="https://www.postgresql.org/docs/current/tutorial-arch.html" target="_blank" rel="noopener noreferrer">PostgreSQL architecture</a> · <a href="https://www.postgresql.org/docs/current/wal-intro.html" target="_blank" rel="noopener noreferrer">Write-ahead logging</a></p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Some specific systems</h2>
+    <div class="ra-stack intro-tight">
+<div class="intro-system-cards"><div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Relational and object-relational</h3><p>Tables, keys and SQL. Some systems also support user-defined types.</p><div class="intro-logos intro-logos--three">
+<!-- Logo source: https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg --><a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer"><img src="images/logos/postgresql.svg" alt=""><span>PostgreSQL</span></a>
+<!-- Logo source: https://dbdb.io/media/logos/oracle.svg --><a href="https://www.oracle.com/database/" target="_blank" rel="noopener noreferrer"><img src="images/logos/oracle.svg" alt=""><span>Oracle</span></a>
+<!-- Logo source: https://dbdb.io/media/logos/ibm-db2-vertical.svg --><a href="https://www.ibm.com/products/db2" target="_blank" rel="noopener noreferrer"><img src="images/logos/db2.svg" alt=""><span>IBM Db2</span></a>
+<!-- Logo source: https://upload.wikimedia.org/wikipedia/commons/4/41/Microsoft_SQL_Server_2025_icon.svg --><a href="https://www.microsoft.com/sql-server/" target="_blank" rel="noopener noreferrer"><img src="images/logos/sqlserver.svg" alt=""><span>SQL Server</span></a>
+<!-- Logo source: https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mysql/mysql-original.svg --><a href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer"><img src="images/logos/mysql.svg" alt=""><span>MySQL</span></a>
+<!-- Logo source: https://sqlite.org/images/sqlite370_banner.svg --><a href="https://sqlite.org/" target="_blank" rel="noopener noreferrer"><img src="images/logos/sqlite.svg" alt=""><span>SQLite</span></a>
+<!-- Logo source: https://dbdb.io/media/logos/ingres.svg --><a href="https://dbdb.io/db/ingres" target="_blank" rel="noopener noreferrer"><img src="images/logos/ingres.svg" alt=""><span>Ingres</span></a>
+<!-- Logo source: https://firebirdsql.org/img/about/logos/firebird-logo-90.png --><a href="https://firebirdsql.org/" target="_blank" rel="noopener noreferrer"><img src="images/logos/firebird.png" alt=""><span>Firebird</span></a>
+<!-- Logo source: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/microsoft-access.svg --><a href="https://www.microsoft.com/microsoft-365/access" target="_blank" rel="noopener noreferrer"><img src="images/logos/access.svg" alt=""><span>Access</span></a>
+</div><p class="intro-footnote">Core Data is an Apple persistence framework.</p></section>
+<section class="ra-card"><h3>Object-oriented</h3><p>Persistent objects and their relationships.</p><div class="intro-logos intro-logos--three">
+<!-- Logo source: https://www.objectdb.com/favicon.svg --><a href="https://www.objectdb.com/" target="_blank" rel="noopener noreferrer"><img src="images/logos/objectdb.svg" alt=""><span>ObjectDB</span></a>
+<!-- Logo source: https://gemtalksystems.com/wp-content/uploads/gs-logo-onwht.png --><a href="https://gemtalksystems.com/products/gs64/" target="_blank" rel="noopener noreferrer"><img src="images/logos/gemstone.png" alt=""><span>GemStone/S</span></a>
+<!-- Logo source: https://dbdb.io/media/logos/objectstore.svg --><a href="https://ignitetech.ai/software-library/objectstore/" target="_blank" rel="noopener noreferrer"><img src="images/logos/objectstore.svg" alt=""><span>ObjectStore</span></a>
+<!-- Logo source: https://dbdb.io/media/logos/fastobjects.svg --><a href="https://dbdb.io/db/fastobjects" target="_blank" rel="noopener noreferrer"><img src="images/logos/fastobjects.svg" alt=""><span>FastObjects</span></a>
+</div><p class="intro-footnote">Historical example: Versant. POET was renamed FastObjects.</p></section>
+<section class="ra-card"><h3>XML database systems</h3><p>XML documents, tree structures and XML queries.</p><div class="intro-logos intro-logos--three">
+<!-- Logo source: https://basex.org/images/basex.svg --><a href="https://basex.org/" target="_blank" rel="noopener noreferrer"><img src="images/logos/basex.svg" alt=""><span>BaseX</span></a>
+<!-- Logo source: https://www.exist-db.org/exist/apps/homepage/resources/img/existdb.gif --><a href="https://exist-db.org/" target="_blank" rel="noopener noreferrer"><img src="images/logos/existdb.gif" alt=""><span>eXist-db</span></a>
+<!-- Logo source: https://dbdb.io/media/logos/tamino.png.280x250_q85.png --><a href="https://dbdb.io/db/tamino" target="_blank" rel="noopener noreferrer"><img src="images/logos/tamino.png" alt=""><span>Tamino</span></a>
+<!-- Logo source: https://dbdb.io/media/logos/marklogic.svg --><a href="https://www.progress.com/marklogic" target="_blank" rel="noopener noreferrer"><img src="images/logos/marklogic.svg" alt=""><span>MarkLogic</span></a>
+</div><p class="intro-footnote">Also: eXcelon, a historical example.</p></section>
+</div></div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en" data-group="Data models and discussion">
+  <article class="slide-content ra-slide intro-more">
+    <h2>The term data model</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Structure</h3><p>Which objects exist, and how do they relate?</p><p class="ra-note">Example · Customers and orders.</p></section>
+<section class="ra-card"><h3>Operations</h3><p>How can data be queried and changed?</p><p class="ra-note">Example · Find customers who ordered last quarter.</p></section>
+<section class="ra-card"><h3>Integrity constraints</h3><p>Which values and states are valid?</p><p class="ra-note">Example · Age must be between 1 and 150.</p></section>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Examples of data models</h2>
+    <div class="ra-stack intro-tight">
+<div class="ra-stack intro-tight">
+<p class="ra-note">The same product and recipe can look different across models.</p>
+<div class="intro-models"><div class="ra-layout ra-layout--three">
+<section class="ra-card"><h3>Relational model</h3><div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Product</caption><thead><tr><th scope="col" class="ra-cell-mark">SNo<span class="ra-chip">PK</span></th><th scope="col">Name</th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>1001</td><td>Acapulco dark</td></tr>
+</tbody></table></div><div class="ra-table-frame "><table class="ra-table ra-table--compact"><caption>Recipe</caption><thead><tr><th scope="col" class="ra-cell-mark">SNo<span class="ra-chip">FK</span></th><th scope="col" class="ra-cell-mark">ANo<span class="ra-chip">FK</span></th></tr></thead><tbody>
+  <tr><td class=ra-cell-mark>1001</td><td class=ra-cell-mark>2001</td></tr>
+</tbody></table></div></section>
+<section class="ra-card"><h3>Entity–relationship model</h3><div class="intro-er"><b>Product</b><span>many ↕ many<br>contains</span><b>Ingredient</b></div><p class="intro-footnote">The relationship has a proportion attribute.</p></section>
+<section class="ra-card"><h3>Key-value store</h3><pre class="ra-code intro-app-query"><code>Key
+product:1001
+
+Value
+{ &quot;name&quot;: &quot;Acapulco dark&quot;,
+  &quot;price&quot;: 2.22 }</code></pre><p class="intro-footnote">Retrieve the value with its key.</p></section>
+</div></div>
+<p class="ra-muted">An ER model guides design. A relational model and a key-value store represent data for implementation.</p>
+</div>
+    </div>
+  </article>
+</template>
+
+<template data-slide lang="en">
+  <article class="slide-content ra-slide intro-more">
+    <h2>Discussion</h2>
+    <div class="ra-stack intro-tight">
+<ol class="ra-questions"><li class="ra-card"><span class="ra-counter" aria-hidden="true">1</span>What is a database and what is the motivation to use it?</li><li class="ra-card"><span class="ra-counter" aria-hidden="true">2</span>What are the advantages of data storage in relations?</li><li class="ra-card"><span class="ra-counter" aria-hidden="true">3</span>What is meant by the schema architecture?</li><li class="ra-card"><span class="ra-counter" aria-hidden="true">4</span>What are the architectural patterns for databases and what are they good for?</li><li class="ra-card"><span class="ra-counter" aria-hidden="true">5</span>What is meant by a data model?</li></ol>
+    </div>
+  </article>
+</template>
+
 
 </body>
 </html>

@@ -13,6 +13,8 @@ for (const template of document.querySelectorAll("template[data-slide]")) {
     text: [...content.querySelectorAll("h2, h3, p, li, th, td, dt, dd, pre, .slide-callout")]
       .map((element) => element.textContent.trim()).join("\n"),
     group: template.dataset.group || previous?.group,
+    revealSteps: Math.max(0, ...[...content.querySelectorAll("[data-reveal-step]")]
+      .map((element) => Number(element.dataset.revealStep))),
     template,
   };
 }
@@ -38,6 +40,7 @@ const fromHash = () => {
 let current = fromHash();
 let mode = "present";
 let activeSlide;
+let revealStep = 0;
 let animationId = 0;
 let cards = [];
 let indexButtons = [];
@@ -61,7 +64,53 @@ function makeSlide(slide, reading = false) {
   element.className = "native-slide";
   element.lang = slide.template.lang || document.documentElement.lang;
   element.append(slide.template.content.cloneNode(true));
+  if (!reading && slide.revealSteps) {
+    const controls = element.querySelector("[data-reveal-controls]");
+    if (controls) {
+      controls.hidden = false;
+      controls.querySelector("[data-reveal-previous]").addEventListener("click", () => advanceReveal(-1));
+      controls.querySelector("[data-reveal-next]").addEventListener("click", () => advanceReveal(1));
+    }
+    showRevealStep(element, slide.revealSteps);
+  }
   return element;
+}
+
+function showRevealStep(element, total, animate = false) {
+  for (const section of element.querySelectorAll("[data-reveal-step]")) {
+    const hidden = Number(section.dataset.revealStep) > revealStep;
+    const wasHidden = section.hasAttribute("data-reveal-hidden");
+    section.toggleAttribute("data-reveal-hidden", hidden);
+    section.inert = hidden;
+    if (hidden) section.getAnimations().forEach((animation) => animation.cancel());
+    if (animate && wasHidden && !hidden && !reducedMotion.matches) {
+      section.animate(
+        [{ opacity: 0, transform: "translateY(4%)" }, { opacity: 1, transform: "translateY(0)" }],
+        { duration: 230, easing: "ease-out" }
+      );
+    }
+  }
+
+  const controls = element.querySelector("[data-reveal-controls]");
+  if (!controls) return;
+  const label = revealStep ? revealStep + " / " + total : "Overview · 0 / " + total;
+  controls.querySelector("[data-reveal-status]").textContent = label;
+  controls.querySelector("[data-reveal-previous]").disabled = revealStep === 0;
+  controls.querySelector("[data-reveal-next]").disabled = revealStep === total;
+}
+
+function advanceReveal(direction) {
+  const total = slides[current].revealSteps || 0;
+  const target = revealStep + direction;
+  if (mode !== "present" || target < 0 || target > total) return false;
+  revealStep = target;
+  showRevealStep(activeSlide, total, true);
+  updateChrome();
+  return true;
+}
+
+function moveSlide(direction) {
+  if (!advanceReveal(direction)) navigate(current + direction, { revealAtEnd: direction < 0 });
 }
 
 function fitSlide() {
@@ -112,8 +161,8 @@ function updateChrome(announce = false) {
   byId("counter").textContent = (current + 1) + " / " + slides.length;
   byId("progress").style.transform = "scaleX(" + (current + 1) / slides.length + ")";
   if (announce) byId("announcement").textContent = "Folie " + (current + 1) + " von " + slides.length;
-  previous.disabled = current === 0;
-  next.disabled = current === slides.length - 1;
+  previous.disabled = current === 0 && revealStep === 0;
+  next.disabled = current === slides.length - 1 && revealStep === (slide.revealSteps || 0);
   for (const [index, button] of indexButtons.entries()) {
     if (!button) continue;
     if (index === current) button.setAttribute("aria-current", "true");
@@ -225,11 +274,12 @@ function revealIndexEntry() {
   if (entryRect.bottom > listRect.bottom) sidebar.scrollTop += entryRect.bottom - listRect.bottom + 6;
 }
 
-function navigate(index, { scroll = false, reuseHash = false, reveal = true } = {}) {
+function navigate(index, { scroll = false, reuseHash = false, reveal = true, revealAtEnd = false } = {}) {
   const target = Math.max(0, Math.min(slides.length - 1, index));
   const prior = current;
   const direction = Math.sign(target - prior);
   current = target;
+  if (direction) revealStep = revealAtEnd ? slides[current].revealSteps || 0 : 0;
   if (!reuseHash) updateAddress();
   if (mode === "present" && direction) showSlide(direction, prior);
   if (mode === "read" && scroll) scrollToCard(current);
@@ -299,8 +349,8 @@ byId("shade").addEventListener("click", () => {
   setIndexOpen(false);
   indexToggle.focus();
 });
-previous.addEventListener("click", () => navigate(current - 1));
-next.addEventListener("click", () => navigate(current + 1));
+previous.addEventListener("click", () => moveSlide(-1));
+next.addEventListener("click", () => moveSlide(1));
 window.addEventListener("hashchange", () => navigate(fromHash(), { scroll: true, reuseHash: true }));
 window.addEventListener("beforeprint", loadPrintImages);
 byId("print").addEventListener("click", async () => {
@@ -335,14 +385,18 @@ document.addEventListener("keydown", (event) => {
   }
   if (mode !== "present") return;
   if (event.key === " " && event.target.closest("button, a, summary")) return;
-  const targets = {
-    ArrowRight: current + 1, ArrowDown: current + 1, PageDown: current + 1,
-    ArrowLeft: current - 1, ArrowUp: current - 1, PageUp: current - 1,
-    Home: 0, End: slides.length - 1, " ": current + (event.shiftKey ? -1 : 1),
+  const directions = {
+    ArrowRight: 1, ArrowDown: 1, PageDown: 1,
+    ArrowLeft: -1, ArrowUp: -1, PageUp: -1,
+    " ": event.shiftKey ? -1 : 1,
   };
-  if (!Object.hasOwn(targets, event.key)) return;
-  event.preventDefault();
-  navigate(targets[event.key]);
+  if (Object.hasOwn(directions, event.key)) {
+    event.preventDefault();
+    moveSlide(directions[event.key]);
+  } else if (event.key === "Home" || event.key === "End") {
+    event.preventDefault();
+    navigate(event.key === "Home" ? 0 : slides.length - 1);
+  }
 });
 
 viewport.addEventListener("touchstart", (event) => {
@@ -359,6 +413,6 @@ viewport.addEventListener("touchend", (event) => {
   const dx = point.clientX - swipeStart.x;
   const dy = point.clientY - swipeStart.y;
   swipeStart = null;
-  if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) navigate(current - Math.sign(dx));
+  if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) moveSlide(-Math.sign(dx));
 }, { passive: true });
 viewport.addEventListener("touchcancel", () => { swipeStart = null; });
