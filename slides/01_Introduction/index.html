@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 – Introduction · Datenbanken</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Datenbanken</div><h1 lang="en">Chapter 1 – Introduction</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide="1" data-title="Chapter 1 – Introduction" lang="en">
+  <div class="slide-cover">
+    <div class="slide-cover__brand">
+      <img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de">
+    </div>
+    <div class="slide-cover__panel">
+      <p class="slide-cover__course">Databases lectures</p>
+      <h2>Chapter 1 – Introduction</h2>
+      <p class="slide-cover__author">Dr Kai Höfig</p>
+    </div>
+  </div>
+</template>
+<template data-slide="2" lang="en">
+  <article class="slide-content database-example">
+    <h2>So what is a database?</h2>
+    <div class="database-example__container">
+      <div class="database-example__heading">
+        <p><img src="images/database.png" width="178" height="233" alt=""> <strong>Database</strong></p>
+        <p><span class="database-example__marker" aria-hidden="true">1</span> <strong>Relation</strong></p>
+      </div>
+      <table class="database-example__table">
+        <caption class="sr-only">Example address table in the database</caption>
+        <colgroup><col><col><col class="database-example__attribute"><col><col><col><col></colgroup>
+        <thead>
+          <tr><th scope="col">First_name</th><th scope="col">Name</th><th class="database-example__attribute" scope="col">Street <span class="sr-only">Highlighted attribute. </span><span class="database-example__marker" aria-hidden="true">2</span></th><th scope="col">Postcode</th><th scope="col">Place</th><th scope="col">Date_of_birth</th><th scope="col">Telephone</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hans</td><td>Huber</td><td>Hofstr. 4</td><td>83024</td><td>Rosenheim</td><td>10.10.1990</td><td>012-3456</td></tr>
+          <tr><td>Peter</td><td>Petersen</td><td>Parkweg 3</td><td>83024</td><td>Rosenheim</td><td>9.9.1965</td><td>9999-9999</td></tr>
+          <tr class="database-example__tuple"><td><span class="sr-only">Highlighted tuple. </span><span class="database-example__marker" aria-hidden="true">3</span> Susi</td><td>Sorglos</td><td><mark>Sandstr 2</mark> <span class="sr-only">Highlighted attribute value. </span><span class="database-example__marker" aria-hidden="true">4</span></td><td>80801</td><td>Munich</td><td>1.1.1991</td><td>0177-7777</td></tr>
+          <tr><td>Andrea</td><td>Ammer</td><td>Am Bach 1</td><td>88888</td><td>Ambach</td><td>21.12.1989</td><td>176462</td></tr>
+          <tr><td>Klaus</td><td>Klammer</td><td>Klarastr. 9</td><td>83646</td><td>Bad Tölz</td><td>4.4.1984</td><td>08041-4444</td></tr>
+          <tr><td>Mark</td><td>Markl</td><td>Marktstr. 2</td><td>83646</td><td>Bad Tölz</td><td>3.3.1983</td><td>08041-3333</td></tr>
+          <tr><td>Gabi</td><td>Genau</td><td>Giselastr. 5</td><td>81888</td><td>Munich</td><td>8.8.1988</td><td>089-8888</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <dl class="database-example__key">
+      <div><dt><span class="database-example__marker" aria-hidden="true">1</span> Relation</dt><dd>A table in the database.</dd></div>
+      <div><dt><span class="database-example__marker" aria-hidden="true">2</span> Attribute</dt><dd>A typed column (number, string or date).</dd></div>
+      <div><dt><span class="database-example__marker" aria-hidden="true">3</span> Tuple</dt><dd>One row or record.</dd></div>
+      <div><dt><span class="database-example__marker" aria-hidden="true">4</span> Attribute value</dt><dd>The content of one cell.</dd></div>
+    </dl>
+  </article>
+</template>
+<template data-slide="3" lang="en">
+  <article class="slide-content database-example database-advantages">
+    <h2>Advantages of the database compared to <span>“storage on paper”</span></h2>
+    <div class="database-example__container">
+      <div class="database-example__heading">
+        <p><img src="images/database.png" width="178" height="233" alt=""> <strong>Database</strong></p>
+      </div>
+      <ol class="database-example__key database-advantages__list" role="list">
+        <li>
+          <h3><span class="database-example__marker" aria-hidden="true">1</span> Search and filter</h3>
+          <p>Search across all fields or only selected attributes.</p>
+          <ul>
+            <li>Records with the first name “Klaus”</li>
+            <li>People with a birthday in October</li>
+          </ul>
+        </li>
+        <li>
+          <h3><span class="database-example__marker" aria-hidden="true">2</span> Sort by attributes</h3>
+          <ul>
+            <li>First name in ascending order (A–Z)</li>
+            <li>Name in descending order (Z–A)</li>
+          </ul>
+        </li>
+        <li><h3><span class="database-example__marker" aria-hidden="true">3</span> Protection against data loss</h3></li>
+        <li><h3><span class="database-example__marker" aria-hidden="true">4</span> Long-term storage</h3></li>
+      </ol>
+    </div>
+  </article>
+</template>
+<script id="slide-data" type="application/json">[{"title":"Chapter 1 – Introduction","text":"Databases lectures\nDr Kai Höfig","links":[],"width":1920,"height":1329,"group":"Grundlagen"},{},{},{"title":"Why do we need a data model instead of using lists?","text":"","links":[],"width":1040,"height":720,"src":"original/slide-06.svg"},{"title":"Disadvantages of flat file databases","text":"  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n\nFirst name  |  Name  |  Street  |  Postcode  |  Place  |  Date of birth  |  Telephone\n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n  |    |    |    |    |    |  \n\nFirst_name  |  Name  |  Street  |  Postcode  |  Place  |  Date_of_birth  |  Telephone\nHans  |  Huber  |  Hofstr. 4  |  83024  |  Rosenheim  |  10.10.1990  |  012-3456\nPeter  |  Petersen  |  Hofstraße 4  |  83024  |  Rosenheim  |  9.9.1965  |  9999-9999\nSusi  |  Sorglos  |  Sandstr 2  |  80801  |  Munich  |  1.1.1991  |  0177-7777\nAndrea  |  Ammer  |  Am Bach 1  |  88888  |  Ambach  |  21.12.1989  |  176462\nKlaus  |  Klammer  |  Klarastr. 9  |  83646  |  Bad Tölz  |  4.4.1984  |  08041-4444\nMark  |  Markl  |  Marktstr. 2  |  83646  |  Bad Tölz  |  3.3.1983  |  08041-3333\nGabi  |  Genau  |  Giselastr. 5  |  81888  |  Munich  |  8.8.1988  |  089-8888\n\nData redundancy: The same data is saved multiple times.\n\nInconsistency: For the same object in reality there is different (redundant) data in the database.\n\nDeletion anomaly: If Andrea is deleted, I also lose the postcode for the street.\n\nInsertion anomaly: Just saving a new street with a postcode on its own makes no sense here.\n\nUpdate anomaly: When changing Hofstraße, inconsistencies can easily arise because this is stored redundantly.","links":[],"width":1040,"height":720,"src":"original/slide-07.svg"},{"title":"Relations resolve these disadvantages","text":"Street\nHofstraße 4\nSandstr 2\nAm Bach 1\nKlarastr. 9\nMarktstr. 2\nGiselastr. 5\n\nFirst_name  |  Name  |  Date_of_birth  |  Telephone\nHans  |  Huber  |  10.10.1990  |  012-3456\nPeter  |  Petersen  |  9.9.1965  |  9999-9999\nSusi  |  Sorglos  |  1.1.1991  |  0177-7777\nAndrea  |  Ammer  |  21.12.1989  |  176462\nKlaus  |  Klammer  |  4.4.1984  |  08041-4444\nMark  |  Markl  |  3.3.1983  |  08041-3333\nGabi  |  Genau  |  8.8.1988  |  089-8888\n\nPostcode\n83024\n80801\n\nPlace\nRosenheim\nMunich\n\nThe designation of Hofstraße is always uniform, since it is only saved once.\nThe city of Rosenheim only needs to be saved once\nStreets can be added without anyone having to live there\nPeople can be deleted without losing information about the postcode\nBut:\nMultiple phone numbers still cannot be saved for one person. The success of systems is therefore linked to the skilful design of such database relations and to the respective domain. More on this later.","links":[],"width":1040,"height":720,"src":"original/slide-08.svg"},{"title":"Summary: Challenges of (relational) flat file databases","text":"Inconsistencies due to redundant storage of the same identity with different attribute values.\nForgetting changes and the resulting inconsistencies (update anomaly).\nNo central, “standardised” data storage system: each individual application must know the internal representation of the data and the location where it is stored\nEach individual application must be optimised for efficient data processing\nData is often more valuable and durable than applications, but lives “inside” the application\nMultiple users or applications cannot work on the same data in parallel without interfering with each other\nData protection and data security are not ensured\nWaste of storage space\nInsertion anomaly\nUpdate anomaly\nDeletion anomaly","links":[],"width":1040,"height":720,"src":"original/slide-09.svg"},{"title":"Objectives and challenges of DBS","text":"Efficient management of very large volumes of data\n How can huge volumes of data (terabytes) be processed efficiently?\nParallel access of multiple users to the data\n How can many users (>10,000) work with the data at the same time?\nEnsuring data independence\n How do you organise (model and use) data?\nEnsuring data protection and data security\n How is data stored reliably in the long term?\n How do you control the access?","links":[],"width":1040,"height":720,"src":"original/slide-10.svg"},{"title":"Is it good to have one data model?","text":"","links":[],"width":1040,"height":720,"src":"original/slide-11.svg"},{"title":"Schema architecture introduction","text":"At the different levels of a database-based system, the data is available in different representations and extracts.\nThis type of purpose-related form of data representation is called a schema, which does not mean the data itself (instance).\nExample: the manufacturer Xoco produces many types of chocolate bars from individual ingredients (beans, butter, sugar, etc.).\nWhat does the data look like \nin the individual schemas?\n\nProduction system\n\nOrdering system\n\nDatabase\nDBMS\n\nInternal\nschemas\n\nConceptual\nschemas\n\nexternal schemas","links":[],"width":1040,"height":720,"src":"original/slide-12.svg","group":"Schemaarchitektur"},{"title":"External schemas","text":"(External) schema\nfor the production\nsystem\n(External) schema for\nthe ordering system\n\nName  |  Ingredients  |  Temperature  |  Stirring_time\nAcapulco dark  |  30% Criollo Venezuela / 20% Nacional Ecuador / 48% sugar / 2% vanilla  |  76 degrees  |  90hrs\nCriollo Venezuela 80%  |  80% Criollo Venezuela / 20% sugar  |  77 degrees  |  80hrs\nDark milk  |  35% Arriba Venezuela / 65% sugar  |  78 degrees  |  30hrs\n\nName  |  Cocoa  |  Price  |  Delivery_time\nAcapulco dark  |  50%  |  2.22 EUR  |  24hrs\nCriollo Venezuela 80%  |  80%  |  5.30 EUR  |  48hrs\nDark milk  |  35%  |  1.50 EUR  |  12hrs","links":[],"width":1040,"height":720,"src":"original/slide-13.svg"},{"title":"Conceptual schema – representation in tables (relations)","text":"SNo.  |  ANo.  |  Proportion\n1001  |  2001  |  30%\n1001  |  2002  |  20%\n1001  |  2005  |  48%\n1001  |  2004  |  2%\n1002  |  2001  |  80%\n1002  |  2005  |  20%\n1003  |  2003  |  35%\n1003  |  2005  |  65%\n\nSNo.  |  Name  |  Temperature  |  Stirring_time  |  Price  |  Delivery_time\n1001  |  Acapulco dark  |  76 degrees  |  90hrs  |  2.22 EUR  |  24hrs\n1002  |  Criollo Venezuela 80%  |  77 degrees  |  80hrs  |  5.30 EUR  |  48hrs\n1003  |  Dark milk  |  78 degrees  |  30hrs  |  1.50 EUR  |  12hrs\n\nANo.  |  Name  |  IsCocoa\n2001  |  Criollo Venezuela  |  True\n2002  |  Nacional Ecuador  |  True\n2003  |  Arriba Venezuela  |  True\n2004  |  Vanilla  |  False\n2005  |  Sugar  |  False","links":[],"width":1040,"height":720,"src":"original/slide-14.svg"},{"title":"Internal schema – internal organisation of the data","text":"1000          2000          3000\n\n1000          1200          1600\n\n…\n\n…\n\n…\n\n1001 | Acapulco dark | 76 degrees | 90hrs | 2.22 EUR | 24hrs\n\n…\n\n1002 | Criollo Venezuela 80% | 77 degrees | 80hrs | 5.30 EUR | 48hrs\n…\n…\n…\n\nTree structure for efficient access\n\nSome data sets (records) in the tree\n\nOverflow area","links":[],"width":1040,"height":720,"src":"original/slide-15.svg"},{"title":"Schema architecture - general","text":"Internal\nschema\n\nConceptual\nschema\n\nExternal\nschema 1\n\nExternal\nschema n\n\n…\n\nData representation\n\nQuery processing","links":[],"width":1040,"height":720,"src":"original/slide-16.svg","transitionGroup":"schema-architecture"},{"title":"Schema architecture - general","text":"Internal\nschema\n\nConceptual\nschema\n\nExternal\nschema 1\n\nExternal\nschema n\n\n…\n\nData representation\n\nQuery processing","links":[],"width":1040,"height":720,"src":"original/slide-17.svg","transitionGroup":"schema-architecture"},{"title":"Schema architecture - general","text":"Internal\nschema\n\nConceptual\nschema\n\nExternal\nschema 1\n\nExternal\nschema n\n\n…\n\nData representation\n\nQuery processing","links":[],"width":1040,"height":720,"src":"original/slide-18.svg","transitionGroup":"schema-architecture"},{"title":"Schema architecture – general – with example","text":"Internal\nschema\n\nConceptual\nschema\n\nExternal\nschema 1\n\nExternal\nschema n\n\n…\n\nData representation\n\nQuery processing","links":[],"width":1040,"height":720,"src":"original/slide-19.svg","transitionGroup":"schema-architecture"},{"title":"Schema architecture","text":"Separation of schema – instance\nSchema (metadata, data descriptions)\nInstance (user data, database status or version)\nSchema architecture describes the relationship between\nconceptual schema (result of data definition)\ninternal schema (definition of file organisations and access paths)\nexternal schema (result of view definition)\napplication programmes (result of application programming)\nDatabase schema: internal + conceptual + external schemas\nDBMS generally have two types of commands (“languages”)\nDDL (Data Definition Language)  changes to schema (structure)\nDML (Data Manipulation Language)  changes to content (data sets)","links":[],"width":1040,"height":720,"src":"original/slide-20.svg"},{"title":"Data independence. Why?","text":"","links":[],"width":1040,"height":720,"src":"original/slide-21.svg","group":"Datenunabhängigkeit"},{"title":"Data independence","text":"Stability of the user interface against changes\nphysical: changes to file organisations and access paths do not have any effect on the conceptual schema (access, location, scaling and migration transparency)\nlogical: changes to the conceptual schema and certain external schemas do not have any effect on other external schemas and other application programmes\nPossible impact of changes to the conceptual schema:\nExternal schemas may be affected (change of attributes)\nApplication programmes may be affected (recompiling the application programmes, changes may be necessary)\nHowever, required changes are detected and monitored by the DBMS","links":[],"width":1040,"height":720,"src":"original/slide-22.svg"},{"title":"Application architectures (1)","text":"The architecture of database applications is typically based on the client-server model: server = database system\n\nClient\n(service user)\nHere: application programmes\n\nServer\n(service provider, provider)\nHere: database system\n\n1. Query\n\n3. Response\n\n2. Processing","links":[],"width":1040,"height":720,"src":"original/slide-23.svg","group":"Anwendungs- und Systemarchitektur"},{"title":"Application architectures (2)","text":"Separation of the functionalities of an application\nPresentation: presentation and user interaction\nLogic: application logic (“business” logic)\nDatabase interface: store, query, …\n\nClient\n\nDatabase server\n\nPresentation\n\nLogic\n\nDB interface\n\n2-tier architecture\n\nClient\nDatabase server\nPresentation\n3-tier architecture\nApplication server\nLogic\nDB interface\n\nTransparency","links":[],"width":1040,"height":720,"src":"original/slide-24.svg"},{"title":"Why do we use a tier-architecture?","text":"","links":[],"width":1040,"height":720,"src":"original/slide-25.svg"},{"title":"System architectures","text":"Description of the components of a database system\nStandardisation of interfaces between components\nArchitecture proposed standards\nANSI-SPARC Architecture  three-level architecture (1978)\nANSI: American National Standards Institute\nSPARC: Standards Planning and Requirement Committee\nEssentially a refinement of the 3-level architecture presented\nInternal level / refined operating system\nMore interactive and programming components\nInterfaces are designated and standardised\nFive-tier architecture (1987)\nDescribes transformation step in detail\nPresented as part of IBM's “System R” DBMS prototype\nEach DBMS has its own architecture, often similar to the architecture proposed standards","links":[],"width":1040,"height":720,"src":"original/slide-26.svg"},{"title":"Example: Architecture of MySQL (simplified)","text":"Simplified image based on: R. Bannon et al.: MySQL Conceptual Architecture\n\nDatabase,\nData Dictionary,\nIndexes,\nLog Files, etc\n\nMain Memory\n\nStorage Manager\n\nBuffer Manager\n\nResource Manager\n\nStorage Management\n\nTransaction Management\n\nRecovery Management\n\nConcurrency-Control Manager\n\nTransaction Manager\n\nLog Manager\n\nRecovery Manager\n\nQuery Processor\n\nDML \nPre-Compiler\n\nDDL compiler\n\nQuery Parser\n\nQuery Preprocessor\n\nSecurity/Integration Manager\n\nQuery Optimizer\n\nExecution Engine\n\nadmin\n\nclient","links":[],"width":1040,"height":720,"src":"original/slide-27.svg"},{"title":"Some specific systems","text":"(Object-)Relational DBMS\nOracle, IBM DB2, Microsoft SQL, MS Access\nMySQL (www.mysql.org), PostgreSQL (www.postgresql.org),\nIngres (www.ingres.com), FireBird (www.firebirdsql.org)\nCoreData (iOS), SQLite (Android)\nObject-oriented DBMS\nPoet, Versant, ObjectStore\nXML-DBMS\nTamino (Software AG), eXcelon","links":[{"label":"www.firebirdsql.org","url":"http://www.firebirdsql.org/"}],"width":1040,"height":720,"src":"original/slide-28.svg"},{"title":"The term data model","text":"A data model (also called a database model) specifies...\n1) Static properties: structure of the data\nObjects\nRelationships\nExamples: as graphs, in relations, as objects, as key-value pairs, …\n2) Dynamic properties: operations\nQuery operations (queries) and change operations\nRelationships between operations\nExample: “Give me all customers who ordered something in the last quarter”\n3) Integrity conditions (constraints): conditions for\nObjects\nOperations\nExamples: values of the “age” attribute must be between 1 and 150","links":[],"width":1040,"height":720,"src":"original/slide-29.svg","group":"Datenmodelle und Diskussion"},{"title":"Examples of data models","text":"Design models: data models for designing DBs\nER model (entity-relationship model)\nUML (Unified Modeling Language)\nImplementation models: data models for implementing DBs\nRelational model\nHierarchical model  legacy databases\nNetwork model  legacy databases\nNewer data models for specific applications\nObject-oriented model\nKey-value stores\nGraph databases","links":[],"width":1040,"height":720,"src":"original/slide-30.svg"},{"title":"Discussion","text":"What is a database and what is the motivation to use it?\nWhat are the advantages of data storage in relations?\nWhat is meant by the schema architecture?\nWhat are the architectural patterns for databases and what are they good for?\nWhat is meant by a data model?","links":[],"width":1040,"height":720,"src":"original/slide-31.svg"}]</script>
+
+</body>
+</html>

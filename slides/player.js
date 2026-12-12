@@ -1,0 +1,364 @@
+"use strict";
+
+const embedded = document.getElementById("slide-data");
+const slideEntries = embedded ? JSON.parse(embedded.textContent) : [];
+for (const template of document.querySelectorAll("template[data-slide]")) {
+  const position = Number(template.dataset.slide);
+  const index = Number.isInteger(position) && position > 0 ? position - 1 : slideEntries.length;
+  const previous = slideEntries[index];
+  const content = template.content;
+  slideEntries[index] = {
+    ...previous,
+    title: template.dataset.title || content.querySelector("h2")?.textContent.trim() || "Folie " + (index + 1),
+    text: [...content.querySelectorAll("h2, h3, p, li, th, td, dt, dd, pre, .slide-callout")]
+      .map((element) => element.textContent.trim()).join("\n"),
+    group: template.dataset.group || previous?.group,
+    template,
+  };
+}
+const slides = slideEntries.filter(Boolean);
+const byId = (id) => document.getElementById(id);
+const app = byId("app");
+const frame = byId("frame");
+const viewport = byId("viewport");
+const reader = byId("reader");
+const sidebar = byId("index");
+const search = byId("search");
+const indexToggle = byId("index-toggle");
+const next = byId("next");
+const previous = byId("previous");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const narrowLayout = matchMedia("(max-width: 800px)");
+
+const number = (index) => String(index + 1).padStart(2, "0");
+const fromHash = () => {
+  const match = /^#folie-(\d+)$/.exec(location.hash);
+  return match && Number(match[1]) >= 1 && Number(match[1]) <= slides.length ? Number(match[1]) - 1 : 0;
+};
+let current = fromHash();
+let mode = "present";
+let activeSlide;
+let animationId = 0;
+let cards = [];
+let indexButtons = [];
+let swipeStart;
+
+function makeImage(slide, description, lazy = false) {
+  const image = new Image(slide.width, slide.height);
+  image.alt = description;
+  image.lang = "en";
+  image.decoding = "async";
+  if (lazy) image.loading = "lazy";
+  image.src = slide.src;
+  return image;
+}
+
+function makeSlide(slide, reading = false) {
+  if (!slide.template) {
+    return makeImage(slide, reading ? "" : [slide.title, slide.text].filter(Boolean).join(". "), reading);
+  }
+  const element = document.createElement("div");
+  element.className = "native-slide";
+  element.lang = slide.template.lang || document.documentElement.lang;
+  element.append(slide.template.content.cloneNode(true));
+  return element;
+}
+
+function fitSlide() {
+  const style = getComputedStyle(viewport);
+  const width = viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  const height = viewport.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  const theme = getComputedStyle(document.documentElement);
+  const ratio = Number(theme.getPropertyValue("--slide-width")) / Number(theme.getPropertyValue("--slide-height"));
+  if (width > 0 && height > 0 && Number.isFinite(ratio)) frame.style.width = Math.min(width, height * ratio) + "px";
+}
+
+function showSlide(direction, prior = current) {
+  const slide = slides[current];
+  const element = makeSlide(slide);
+  const outgoing = activeSlide?.style.visibility === "hidden" ? frame.firstElementChild : activeSlide;
+  const token = ++animationId;
+  frame.replaceChildren(...(outgoing ? [outgoing, element] : [element]));
+  activeSlide = element;
+  if (outgoing) {
+    outgoing.getAnimations().forEach((animation) => animation.cancel());
+    outgoing.setAttribute("aria-hidden", "true");
+  }
+  if (!outgoing || !direction || reducedMotion.matches || typeof element.animate !== "function") {
+    if (outgoing) outgoing.remove();
+    return;
+  }
+  element.style.visibility = "hidden";
+  const ready = element instanceof HTMLImageElement ? element.decode().catch(() => {}) : Promise.resolve();
+  ready.then(() => {
+    if (token !== animationId) return;
+    element.style.visibility = "";
+    const diagramStep = slide.transitionGroup && slide.transitionGroup === slides[prior].transitionGroup &&
+      Math.abs(current - prior) === 1;
+    const shift = diagramStep ? 0 : direction * 2.1;
+    element.animate(
+      [{ opacity: 0, transform: "translateX(" + shift + "%)" }, { opacity: 1, transform: "translateX(0)" }],
+      { duration: 300, easing: "cubic-bezier(.22,.72,.24,1)" }
+    ).finished.then(() => outgoing.remove(), () => outgoing.remove());
+  });
+}
+
+function updateChrome(announce = false) {
+  const slide = slides[current];
+  const caption = byId("caption");
+  caption.lang = slide.template?.lang || "en";
+  caption.textContent = slide.title;
+  caption.dataset.number = number(current);
+  byId("counter").textContent = (current + 1) + " / " + slides.length;
+  byId("progress").style.transform = "scaleX(" + (current + 1) / slides.length + ")";
+  if (announce) byId("announcement").textContent = "Folie " + (current + 1) + " von " + slides.length;
+  previous.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  for (const [index, button] of indexButtons.entries()) {
+    if (!button) continue;
+    if (index === current) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  }
+}
+
+function renderIndex() {
+  const terms = search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const items = document.createDocumentFragment();
+  let section = "";
+  let shownSection = "";
+  indexButtons = [];
+  for (const [index, slide] of slides.entries()) {
+    if (slide.group) section = slide.group;
+    const searchable = (slide.title + " " + slide.text).toLocaleLowerCase();
+    if (!terms.every((term) => searchable.includes(term))) continue;
+    if (section !== shownSection) {
+      const title = document.createElement("h3");
+      title.className = "group";
+      title.textContent = section;
+      items.append(title);
+      shownSection = section;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    const label = document.createElement("span");
+    label.textContent = slide.title;
+    label.lang = slide.template?.lang || "en";
+    const order = document.createElement("span");
+    order.textContent = number(index);
+    button.append(order, label);
+    button.addEventListener("click", () => {
+      navigate(index, { scroll: true });
+      if (narrowLayout.matches) {
+        setIndexOpen(false);
+        indexToggle.focus();
+      }
+    });
+    indexButtons[index] = button;
+    items.append(button);
+  }
+  sidebar.replaceChildren(items);
+  byId("empty").hidden = indexButtons.length > 0;
+  updateChrome();
+}
+
+function buildReader() {
+  if (cards.length) return;
+  const fragment = document.createDocumentFragment();
+  cards = slides.map((slide, index) => {
+    const card = document.createElement("article");
+    card.className = "script-slide";
+    const heading = document.createElement(slide.template ? "div" : "h2");
+    heading.className = "script-title";
+    heading.lang = slide.template?.lang || "en";
+    const order = document.createElement("span");
+    order.textContent = number(index);
+    heading.append(order, slide.title);
+    card.append(heading, makeSlide(slide, true));
+    if (slide.template) {
+      fragment.append(card);
+      return card;
+    }
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "Folientext anzeigen";
+    const text = document.createElement("div");
+    text.className = "transcript";
+    text.lang = "en";
+    text.textContent = slide.text;
+    details.append(summary, text);
+    if (slide.links.length) {
+      const links = document.createElement("ul");
+      for (const link of slide.links) {
+        const item = document.createElement("li");
+        const anchor = document.createElement("a");
+        anchor.href = link.url;
+        anchor.textContent = link.label;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        item.append(anchor);
+        links.append(item);
+      }
+      details.append(links);
+    }
+    card.append(details);
+    fragment.append(card);
+    return card;
+  });
+  byId("reader-inner").append(fragment);
+}
+
+function scrollToCard(index) {
+  cards[index].scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+function updateAddress() {
+  const hash = "#folie-" + (current + 1);
+  if (location.hash !== hash) history.replaceState(null, "", hash);
+}
+
+function revealIndexEntry() {
+  const button = indexButtons[current];
+  if (!button || !button.getClientRects().length) return;
+  const listRect = sidebar.getBoundingClientRect();
+  const entryRect = button.getBoundingClientRect();
+  if (entryRect.top < listRect.top) sidebar.scrollTop -= listRect.top - entryRect.top + 6;
+  if (entryRect.bottom > listRect.bottom) sidebar.scrollTop += entryRect.bottom - listRect.bottom + 6;
+}
+
+function navigate(index, { scroll = false, reuseHash = false, reveal = true } = {}) {
+  const target = Math.max(0, Math.min(slides.length - 1, index));
+  const prior = current;
+  const direction = Math.sign(target - prior);
+  current = target;
+  if (!reuseHash) updateAddress();
+  if (mode === "present" && direction) showSlide(direction, prior);
+  if (mode === "read" && scroll) scrollToCard(current);
+  updateChrome(direction !== 0 && mode === "present");
+  if (reveal) revealIndexEntry();
+}
+
+function setMode(target) {
+  if (mode === target) return;
+  mode = target;
+  const reading = mode === "read";
+  byId("present-mode").setAttribute("aria-pressed", String(!reading));
+  byId("read-mode").setAttribute("aria-pressed", String(reading));
+  byId("player").hidden = reading;
+  reader.hidden = !reading;
+  if (reading) {
+    buildReader();
+    scrollToCard(current);
+  } else {
+    showSlide(0);
+    fitSlide();
+  }
+}
+
+function setIndexOpen(open) {
+  app.dataset.indexOpen = String(open);
+  indexToggle.setAttribute("aria-expanded", String(open));
+  if (open) revealIndexEntry();
+}
+
+async function toggleFullscreen() {
+  if (document.fullscreenElement) {
+    await document.exitFullscreen();
+    return;
+  }
+  setMode("present");
+  setIndexOpen(false);
+  await app.requestFullscreen();
+}
+
+function fullscreenAction() {
+  toggleFullscreen().catch(() => {
+    byId("announcement").textContent = "Vollbild ist in diesem Browserfenster nicht verfügbar.";
+  });
+}
+
+function loadPrintImages() {
+  buildReader();
+  const images = cards.flatMap((card) => [...card.querySelectorAll("img")]);
+  for (const image of images) image.loading = "eager";
+  return images;
+}
+
+renderIndex();
+showSlide(0);
+fitSlide();
+revealIndexEntry();
+new ResizeObserver(fitSlide).observe(viewport);
+search.addEventListener("input", renderIndex);
+byId("present-mode").addEventListener("click", () => setMode("present"));
+byId("read-mode").addEventListener("click", () => setMode("read"));
+byId("fullscreen").hidden = !document.fullscreenEnabled;
+byId("fullscreen").addEventListener("click", fullscreenAction);
+byId("exit-fullscreen").addEventListener("click", fullscreenAction);
+indexToggle.addEventListener("click", () => setIndexOpen(app.dataset.indexOpen !== "true"));
+byId("shade").addEventListener("click", () => {
+  setIndexOpen(false);
+  indexToggle.focus();
+});
+previous.addEventListener("click", () => navigate(current - 1));
+next.addEventListener("click", () => navigate(current + 1));
+window.addEventListener("hashchange", () => navigate(fromHash(), { scroll: true, reuseHash: true }));
+window.addEventListener("beforeprint", loadPrintImages);
+byId("print").addEventListener("click", async () => {
+  const images = loadPrintImages();
+  await Promise.allSettled(images.map((image) => image.decode()));
+  window.print();
+});
+let scrollFrame = 0;
+reader.addEventListener("scroll", () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    if (mode !== "read") return;
+    const marker = reader.getBoundingClientRect().top + reader.clientHeight * .3;
+    const visible = cards.findIndex((card) => card.getBoundingClientRect().bottom > marker);
+    if (visible >= 0 && visible !== current) navigate(visible);
+  });
+}, { passive: true });
+
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+  if (event.key === "Escape" && app.dataset.indexOpen === "true") {
+    setIndexOpen(false);
+    indexToggle.focus();
+    return;
+  }
+  if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (event.key.toLowerCase() === "f" && document.fullscreenEnabled) {
+    event.preventDefault();
+    fullscreenAction();
+    return;
+  }
+  if (mode !== "present") return;
+  if (event.key === " " && event.target.closest("button, a, summary")) return;
+  const targets = {
+    ArrowRight: current + 1, ArrowDown: current + 1, PageDown: current + 1,
+    ArrowLeft: current - 1, ArrowUp: current - 1, PageUp: current - 1,
+    Home: 0, End: slides.length - 1, " ": current + (event.shiftKey ? -1 : 1),
+  };
+  if (!Object.hasOwn(targets, event.key)) return;
+  event.preventDefault();
+  navigate(targets[event.key]);
+});
+
+viewport.addEventListener("touchstart", (event) => {
+  if (event.touches.length !== 1) {
+    swipeStart = null;
+    return;
+  }
+  const point = event.touches[0];
+  swipeStart = { x: point.clientX, y: point.clientY };
+}, { passive: true });
+viewport.addEventListener("touchend", (event) => {
+  if (!swipeStart) return;
+  const point = event.changedTouches[0];
+  const dx = point.clientX - swipeStart.x;
+  const dy = point.clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) navigate(current - Math.sign(dx));
+}, { passive: true });
+viewport.addEventListener("touchcancel", () => { swipeStart = null; });
