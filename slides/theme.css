@@ -105,9 +105,12 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
 .counter { min-width: 4rem; text-align: center; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--muted); }
 .next { background: var(--button-dark); color: var(--paper); border-color: var(--button-dark); }
 .next:hover:not(:disabled) { background: var(--button-hover); }
-.reader { min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; padding: 1.35rem clamp(.75rem, 4vw, 3rem) 2.5rem; }
-.reader-inner { width: min(100%, 68rem); margin-inline: auto; }
-.reader-actions { display: flex; justify-content: flex-end; margin-bottom: .8rem; }
+.reader { min-height: 0; flex: 1; padding: .8rem clamp(.6rem, 2vw, 1.5rem); }
+.reader-inner { display: flex; flex-direction: column; height: 100%; }
+.reader-actions { display: flex; gap: .55rem; flex-wrap: wrap; justify-content: flex-end; margin-bottom: .65rem; }
+.reader-actions a { text-decoration: none; }
+.reader-pdf { flex: 1; min-height: 0; width: 100%; border: 1px solid var(--line); background: var(--paper); }
+.print-deck { display: none; }
 .script-slide { margin: 0 0 1.8rem; padding: .85rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--button-radius); scroll-margin-top: 1.35rem; }
 .script-slide .script-title { font-size: 1rem; margin: 0 0 .7rem; }
 .script-slide .script-title span { color: var(--accent-dark); margin-right: .55rem; font-variant-numeric: tabular-nums; }
@@ -368,8 +371,21 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
 @media print {
   .app, .workspace, .main, #reader, #reader[hidden] { display: block !important; height: auto; overflow: visible; padding: 0; background: #fff; }
   .topbar, .sidebar, .player, .reader-actions, .script-slide .script-title, .script-slide details { display: none !important; }
-  .reader-inner { width: 100%; }
+  .reader-inner { display: block; width: 100%; height: auto; }
+  .reader-pdf, .reader-pdf-unavailable { display: none !important; }
+  .print-deck { display: block; }
   .script-slide { border: 0; margin: 0; padding: 0; break-after: page; break-inside: avoid; border-radius: 0; }
+  .script-slide { position: relative; min-height: 193mm; }
+  .script-slide::after {
+    content: "Copyright Kai Höfig · TH-Rosenheim";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 1mm;
+    color: #838383;
+    font: 8pt/1.2 system-ui, sans-serif;
+    text-align: center;
+    print-color-adjust: exact;
+  }
   .script-slide[data-print-intermediate] { display: none !important; }
   .script-slide:last-child { break-after: auto; }
   .script-slide > .native-slide {

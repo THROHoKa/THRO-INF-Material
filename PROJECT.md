@@ -42,6 +42,7 @@ Kopiere `slides/_template/` in einen eigenen Ordner unter `slides/` und ersetze 
 - Die Agenda verwendet `agenda`, das Bildraster `image-gallery`. Für verlinkte Bilder enthält der Kartenlink das Bild und einen Text mit `image-gallery__label`. Für reine Abbildungen kann stattdessen `figure` mit `figcaption` verwendet werden. Die Klasse `image-gallery__contain` passt Diagramme proportional in das Bildraster ein, sodass sie vollständig sichtbar sind.
 - Die zwölf PowerPoint-Foliensätze liegen als englischsprachige HTML-Folien vor. Kapitel 1 enthält 21 Folien gemäß dem [Kapitelplan](Kapitel-01-Umsetzungsplan.md). Kapitel 2 enthält 36 Folien mit lokalem MathML. Die Kapitelübersicht und die fachlichen Änderungen stehen im [Umsetzungsplan](UMSETZUNGSPLAN-FOLIEN.md).
 - Ausgeblendete Originalfolien können mit `data-source-hidden="true"` als Zusatzfolien erhalten bleiben. Die Vortragsnavigation überspringt sie. Übersicht, Direktlink, Skript und Druck enthalten sie weiterhin.
+- Der Modus **Skript** zeigt die zugehörige `presentation.pdf` an. **Drucken** verwendet das Drucklayout des Foliensatzes. Über **PDF öffnen** lässt sich das Dokument direkt im PDF-Viewer öffnen.
 
 ## Einbindung ins SQL Lab
 

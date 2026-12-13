@@ -6,7 +6,7 @@ const rowLimit = 100;
 
 class SqlLabError extends Error {}
 
-async function runSqlLabQuery(sql) {
+async function sendSqlLabRequest(input) {
   if (!["http:", "https:"].includes(location.protocol)) {
     throw new SqlLabError(sqlLabOnly);
   }
@@ -19,7 +19,7 @@ async function runSqlLabQuery(sql) {
       credentials: "same-origin",
       redirect: "error",
       signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({ dataset: "zoo", sql }),
+      body: JSON.stringify(input),
     });
   } catch (error) {
     throw new SqlLabError(error.name === "TimeoutError"
@@ -34,6 +34,11 @@ async function runSqlLabQuery(sql) {
     throw new SqlLabError(message || "SQL Lab could not run the query.");
   }
 
+  return payload;
+}
+
+async function runSqlLabQuery(sql, dataset = "zoo") {
+  const payload = await sendSqlLabRequest({ dataset, sql });
   const scalar = (value) => value === null || ["string", "number", "boolean"].includes(typeof value);
   const { columns, rows, truncated = false } = payload ?? {};
   if (
@@ -95,7 +100,7 @@ document.addEventListener("submit", async (event) => {
   run.disabled = reset.disabled = editor.readOnly = true;
   feedback.textContent = "Running in SQL Lab…";
   try {
-    const result = await runSqlLabQuery(sql);
+    const result = await runSqlLabQuery(sql, form.dataset.sqlDataset);
     showSqlLabResult(output, result);
     const count = result.rows.length;
     feedback.textContent = result.truncated

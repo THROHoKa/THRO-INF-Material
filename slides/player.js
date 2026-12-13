@@ -26,6 +26,8 @@ const app = byId("app");
 const frame = byId("frame");
 const viewport = byId("viewport");
 const reader = byId("reader");
+const readerInner = byId("reader-inner");
+const printButton = byId("print");
 const sidebar = byId("index");
 const search = byId("search");
 const indexToggle = byId("index-toggle");
@@ -55,7 +57,25 @@ let mode = "present";
 let activeSlide;
 let revealStep = 0;
 let animationId = 0;
-let cards = [];
+let printableCards = [];
+let pdfFrame;
+const pdf = new URL("presentation.pdf", location.href);
+const openPdf = document.createElement("a");
+openPdf.className = "button";
+openPdf.textContent = "PDF öffnen";
+openPdf.target = "_blank";
+openPdf.rel = "noopener";
+openPdf.href = pdf.href;
+printButton.textContent = "Drucken";
+printButton.before(openPdf);
+
+function isPrintIntermediate(slide, index) {
+  return Boolean(slide.printGroup && slide.printGroup === slides[index + 1]?.printGroup);
+}
+
+let printablePage = 1;
+const pdfPages = slides.map((slide, index) =>
+  isPrintIntermediate(slide, index) ? printablePage : printablePage++);
 let indexButtons = [];
 let swipeStart;
 
@@ -225,13 +245,13 @@ function renderIndex() {
   updateChrome();
 }
 
-function buildReader() {
-  if (cards.length) return;
+function buildPrintDeck() {
+  if (printableCards.length) return;
   const fragment = document.createDocumentFragment();
-  cards = slides.map((slide, index) => {
+  printableCards = slides.map((slide, index) => {
     const card = document.createElement("article");
     card.className = "script-slide";
-    if (slide.printGroup && slide.printGroup === slides[index + 1]?.printGroup) {
+    if (isPrintIntermediate(slide, index)) {
       card.dataset.printIntermediate = "";
     }
     const heading = document.createElement(slide.template ? "div" : "h2");
@@ -281,11 +301,34 @@ function buildReader() {
     fragment.append(card);
     return card;
   });
-  byId("reader-inner").append(fragment);
+  const printDeck = document.createElement("div");
+  printDeck.className = "print-deck";
+  printDeck.append(fragment);
+  readerInner.append(printDeck);
 }
 
-function scrollToCard(index) {
-  cards[index].scrollIntoView({ block: "start", behavior: "instant" });
+function showPdfPage(index) {
+  pdf.hash = "page=" + pdfPages[index];
+  openPdf.href = pdf.href;
+
+  if (navigator.pdfViewerEnabled === false) {
+    if (!readerInner.querySelector(".reader-pdf-unavailable")) {
+      const message = document.createElement("p");
+      message.className = "reader-pdf-unavailable";
+      message.textContent = "Öffne das Skript über „PDF öffnen“. Dieser Browser zeigt eingebettete PDFs nicht an.";
+      readerInner.append(message);
+    }
+    return;
+  }
+  if (!pdfFrame) {
+    pdfFrame = document.createElement("iframe");
+    pdfFrame.className = "reader-pdf";
+    pdfFrame.title = "Folienskript als PDF";
+    pdfFrame.src = pdf.href;
+    readerInner.append(pdfFrame);
+  } else if (pdfFrame.src !== pdf.href) {
+    pdfFrame.src = pdf.href;
+  }
 }
 
 function updateAddress() {
@@ -310,7 +353,7 @@ function navigate(index, { scroll = false, reuseHash = false, reveal = true, rev
   if (direction) revealStep = revealAtEnd ? slides[current].revealSteps || 0 : 0;
   if (!reuseHash) updateAddress();
   if (mode === "present" && direction) showSlide(direction, prior);
-  if (mode === "read" && scroll) scrollToCard(current);
+  if (mode === "read" && scroll) showPdfPage(current);
   updateChrome(direction !== 0 && mode === "present");
   if (reveal) revealIndexEntry();
 }
@@ -324,8 +367,7 @@ function setMode(target) {
   byId("player").hidden = reading;
   reader.hidden = !reading;
   if (reading) {
-    buildReader();
-    scrollToCard(current);
+    showPdfPage(current);
   } else {
     showSlide(0);
     fitSlide();
@@ -355,8 +397,8 @@ function fullscreenAction() {
 }
 
 function loadPrintImages() {
-  buildReader();
-  const images = cards.flatMap((card) => [...card.querySelectorAll("img")]);
+  buildPrintDeck();
+  const images = printableCards.flatMap((card) => [...card.querySelectorAll("img")]);
   for (const image of images) image.loading = "eager";
   return images;
 }
@@ -381,23 +423,11 @@ previous.addEventListener("click", () => moveSlide(-1));
 next.addEventListener("click", () => moveSlide(1));
 window.addEventListener("hashchange", () => navigate(fromHash(), { scroll: true, reuseHash: true }));
 window.addEventListener("beforeprint", loadPrintImages);
-byId("print").addEventListener("click", async () => {
+printButton.addEventListener("click", async () => {
   const images = loadPrintImages();
   await Promise.allSettled(images.map((image) => image.decode()));
   window.print();
 });
-let scrollFrame = 0;
-reader.addEventListener("scroll", () => {
-  if (scrollFrame) return;
-  scrollFrame = requestAnimationFrame(() => {
-    scrollFrame = 0;
-    if (mode !== "read") return;
-    const marker = reader.getBoundingClientRect().top + reader.clientHeight * .3;
-    const visible = cards.findIndex((card) => card.getBoundingClientRect().bottom > marker);
-    if (visible >= 0 && visible !== current) navigate(visible);
-  });
-}, { passive: true });
-
 document.addEventListener("keydown", (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
   if (event.key === "Escape" && app.dataset.indexOpen === "true") {

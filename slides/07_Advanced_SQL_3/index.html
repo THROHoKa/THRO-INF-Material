@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advanced SQL · Part 3 · Databases</title>
 <link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="demo.css">
+<script src="../SQL-Test/query.js" defer></script>
+<script src="demo.js" defer></script>
 <script src="../player.js" defer></script>
 </head>
 <body>
@@ -70,7 +73,7 @@
 <template data-slide lang="en" data-title="Advanced SQL · Part 3" data-group="Stored routines" data-source-slide="1">
 <div class="slide-cover">
 <div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
-<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 7</p><h2>Advanced SQL · Part 3</h2><p class="slide-cover__author">Procedural SQL, cursors and triggers<br>Prof. Dr. Kai Höfig</p></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 7</p><h2>Advanced SQL · Part 3</h2><p class="slide-cover__author">Procedural SQL, cursors and triggers<br>Kai Höfig</p></div>
 </div>
 </template>
 <template data-slide lang="en" data-title="Why use stored routines?" data-group="Stored routines" data-source-slide="2">
@@ -83,8 +86,8 @@
 <div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Procedural dialects</caption><thead><tr><th scope="col">DBMS</th><th scope="col">Common procedural language</th></tr></thead><tbody><tr><td>Oracle</td><td>PL/SQL</td></tr><tr><td>IBM Db2</td><td>SQL PL</td></tr><tr><td>Informix</td><td>SPL</td></tr><tr><td>SQL Server</td><td>Transact-SQL</td></tr><tr><td>MySQL</td><td>Stored routine syntax</td></tr><tr><td>PostgreSQL</td><td>PL/pgSQL and other languages</td></tr></tbody></table></div>
 <aside class="ra-note">Procedural facilities can include stored functions and procedures, control flow and support for external languages. This part uses Transact-SQL.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Reuse a calculation in a stored function" data-group="Stored routines" data-source-slide="4">
-<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Reuse a calculation in a stored function</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getAge(@product_id int)
+<template data-slide lang="en" data-title="Reuse a calculation in a stored function" data-group="Stored routines" data-source-slide="4" data-sql-example="as3-4">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>Reuse a calculation in a stored function</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getAge(@product_id int)
 RETURNS int
 AS
 BEGIN
@@ -93,8 +96,24 @@ BEGIN
   FROM dbo.products WHERE product_id = @product_id;
   RETURN @age;
 END;</code></pre>
-<pre class="ra-code"><code>SELECT product_name, dbo.getAge(product_id) AS model_age
-FROM dbo.products;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-4" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="4" spellcheck="false">SELECT product_name,
+       dbo.getAge(product_id) AS model_age
+FROM dbo.products
+ORDER BY product_id;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT product_name,
+       dbo.getAge(product_id) AS model_age
+FROM dbo.products
+ORDER BY product_id;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product name</th><th scope="col">Model age</th></tr></thead><tbody><tr><td>Trail Bike</td><td data-model-year="2021">5</td></tr><tr><td>City Bike</td><td data-model-year="2023">3</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Add WHERE model_year &gt;= 2023 before ORDER BY, then sort by dbo.getAge(product_id).</p>
 <aside class="ra-note">Model age here is the difference between calendar years.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="Variables" data-group="Stored routines" data-source-slide="5">
@@ -102,16 +121,21 @@ FROM dbo.products;</code></pre>
 <pre class="ra-code"><code>DECLARE @i int = 0;</code></pre></section>
 <section class="ra-card"><h3>Assign</h3><p>SET replaces the value with an expression of a compatible type.</p>
 <pre class="ra-code"><code>SET @i = 10;</code></pre></section></div>
-<aside class="ra-note">A variable can hold NULL. An uninitialized local variable starts with NULL.</aside></div></article>
+<aside class="ra-note">A variable can hold NULL. An uninitialized local variable starts with NULL.</aside>
+<div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Starts with NULL</h3><pre class="ra-code"><code>DECLARE @min_price decimal(10,2);</code></pre></section>
+<section class="ra-card"><h3>Starts with 100.00</h3><pre class="ra-code"><code>DECLARE @min_price decimal(10,2) = 100.00;</code></pre></section></div></div></article>
 </template>
 <template data-slide lang="en" data-title="Assign and print variables" data-group="Stored routines" data-source-slide="6">
-<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Assign and print variables</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE @number_of_products int, @avg_price decimal(8,2);
-SELECT @number_of_products = COUNT(*), @avg_price = AVG(list_price)
-FROM dbo.products;
-
-SET @avg_price = (SELECT AVG(list_price) FROM dbo.products);
-PRINT CONCAT(&#x27;Average price is &#x27;, @avg_price);</code></pre>
-<aside class="ra-note">Use a scalar result for a single-value assignment. An unqualified multirow SELECT assignment can leave a value that depends on the row processing order.</aside></div></article>
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Assign and print variables</h2><div class="ra-stack"><div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>SELECT · assign several variables</h3><pre class="ra-code"><code>DECLARE @count int, @avg decimal(8,2);
+SELECT @count = COUNT(*), @avg = AVG(list_price)
+FROM dbo.products;</code></pre></section>
+<section class="ra-card"><h3>SET · assign one variable</h3><pre class="ra-code"><code>DECLARE @avg decimal(8,2);
+SET @avg = (SELECT AVG(list_price)
+            FROM dbo.products);</code></pre></section></div>
+<pre class="ra-code"><code>PRINT CONCAT('Average price is ', @avg);</code></pre>
+<aside class="ra-note">For a missing product, <code>SELECT @price = list_price FROM …</code> leaves the previous value. <code>SET @price = (SELECT …)</code> sets it to NULL. Avoid assigning from a SELECT that returns multiple rows.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="Control flow: IF and CASE" data-group="Stored routines" data-source-slide="7">
 <article class="slide-content ra-slide lecture-slide as3-slide"><h2>Control flow: IF and CASE</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>IF controls statement execution</h3><pre class="ra-code"><code>IF @price &lt; 10
@@ -179,7 +203,7 @@ BEGIN
     (SELECT COUNT(*) FROM dbo.customers);
   RETURN @n;
 END;</code></pre></section></div>
-<aside class="ra-note">The restriction is specific to side-effecting expressions and writes. Built-ins such as CURRENT_TIMESTAMP are allowed even though their results vary over time.</aside></div></article>
+<aside class="ra-note">A function can be evaluated repeatedly within a query. Permanent writes would introduce side effects and complicate concurrency and transaction handling. CURRENT_TIMESTAMP is allowed even though its result varies over time.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="Function example: Product price category" data-group="Stored routines" data-source-slide="12">
 <article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Function example: Product price category</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.price_category(@product_id int)
@@ -197,14 +221,13 @@ END;</code></pre>
 WHERE dbo.price_category(product_id) = &#x27;A&#x27;;</code></pre></div></article>
 </template>
 <template data-slide lang="en" data-title="Stored procedures" data-group="Stored routines" data-source-slide="13">
-<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Stored procedures</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Parameters</h3><p>Supply values when calling the procedure. Use OUTPUT parameters to pass values back to the caller.</p></section>
-<section class="ra-card"><h3>Execution</h3><p>A procedure may read and write tables, call other procedures, return result sets and report an integer status.</p></section></div>
-<pre class="ra-code"><code>CREATE PROCEDURE dbo.example
-  @input int, @result int OUTPUT
-AS
-BEGIN
-  SET @result = @input * 2;
-END;</code></pre></div></article>
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Stored procedures</h2><div class="ra-stack"><div class="ra-layout ra-layout--two">
+<section class="ra-card"><h3>Function · call it in SELECT</h3><p>A scalar function returns one value that a query can use as an expression.</p><pre class="ra-code"><code>SELECT product_name, dbo.getAge(product_id)
+FROM dbo.products;</code></pre></section><section class="ra-card"><h3>Stored procedure · call it with EXEC</h3><p>A procedure can take several input parameters, return several OUTPUT values, and change existing tables.</p><pre class="ra-code"><code>EXEC dbo.set_category_prices
+  @category_id = 2,
+  @percent = 5,
+  @rows_changed = @rows OUTPUT,
+  @avg_price_after = @avg OUTPUT;</code></pre></section></div></div></article>
 </template>
 <template data-slide lang="en" data-title="Procedure example: Increase prices by category" data-group="Stored routines" data-source-slide="14">
 <article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Procedure example: Increase prices by category</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE PROCEDURE dbo.increasePricesByCategory
@@ -221,32 +244,57 @@ EXEC dbo.increasePricesByCategory &#x27;A&#x27;, 10, @number_of_prices OUTPUT;
 PRINT @number_of_prices;</code></pre>
 <aside class="ra-note">Passing 10 means an increase of 10%. The output parameter reports the number of updated rows.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Exercise: Partition sales with ABC analysis" data-group="ABC analysis with functions" data-source-slide="15">
-<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Exercise: Partition sales with ABC analysis</h2><div class="ra-stack"><pre class="ra-code"><code>WITH Turnover AS (
-  SELECT c.customer_id, COALESCE(SUM(i.quantity * i.list_price *
-                                        (1 - i.discount)), 0) AS value
-  FROM dbo.customers AS c
-  LEFT JOIN dbo.orders AS o ON o.customer_id = c.customer_id
-  LEFT JOIN dbo.order_items AS i ON i.order_id = o.order_id
-  GROUP BY c.customer_id
-), Running AS (
-  SELECT *, CAST(SUM(value) OVER () AS decimal(19,4)) AS total,
-         SUM(value) OVER (ORDER BY value DESC RANGE UNBOUNDED PRECEDING) AS cumulative
-  FROM Turnover
-)
-SELECT *, CASE WHEN cumulative &lt;= 0.80 * total THEN &#x27;A&#x27;
-               WHEN cumulative &lt;= 0.95 * total THEN &#x27;B&#x27; ELSE &#x27;C&#x27; END AS class
-FROM Running ORDER BY value DESC, customer_id;</code></pre>
-<aside class="ra-note">Here, equally ranked customers receive the same class. How can we package the calculation into reusable functions?</aside></div></article>
+<template data-slide lang="en" data-title="Exercise: Partition sales with ABC analysis" data-group="ABC analysis with functions" data-source-slide="15" data-sql-example="as3-15">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>Exercise: Partition sales with ABC analysis</h2><div class="ra-stack"><div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-15" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="14" spellcheck="false">SELECT customer_id, sales, cumulative,
+  CASE WHEN cumulative &lt;= 0.80 * total THEN 'A'
+       WHEN cumulative &lt;= 0.95 * total THEN 'B'
+       ELSE 'C' END AS class
+FROM (
+  SELECT customer_id,
+    dbo.getCustomerSales(customer_id)
+      AS sales,
+    dbo.getCumulativeSales(customer_id)
+      AS cumulative,
+    dbo.getABCLevel('C') AS total
+  FROM dbo.customers
+) AS customer_sales
+ORDER BY sales DESC, customer_id;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT customer_id, sales, cumulative,
+  CASE WHEN cumulative &lt;= 0.80 * total THEN 'A'
+       WHEN cumulative &lt;= 0.95 * total THEN 'B'
+       ELSE 'C' END AS class
+FROM (
+  SELECT customer_id,
+    dbo.getCustomerSales(customer_id)
+      AS sales,
+    dbo.getCumulativeSales(customer_id)
+      AS cumulative,
+    dbo.getABCLevel('C') AS total
+  FROM dbo.customers
+) AS customer_sales
+ORDER BY sales DESC, customer_id;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Customer ID</th><th scope="col">Sales</th><th scope="col">Cumulative</th><th scope="col">Class</th></tr></thead><tbody><tr><td>1</td><td>55.00</td><td>55.00</td><td>A</td></tr><tr><td>2</td><td>20.00</td><td>75.00</td><td>A</td></tr><tr><td>3</td><td>10.00</td><td>85.00</td><td>B</td></tr><tr><td>4</td><td>5.00</td><td>100.00</td><td>C</td></tr><tr><td>5</td><td>5.00</td><td>100.00</td><td>C</td></tr><tr><td>6</td><td>5.00</td><td>100.00</td><td>C</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Change 0.80 to 0.70. What happens to customer 2?</p>
+<aside class="ra-note">Customers 4–6 have equal sales and enter the cumulative total together. The next slides unpack the helper functions.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="Exercise: Choose the ABC helper functions" data-group="ABC analysis with functions" data-source-slide="16">
 <article class="slide-content ra-slide lecture-slide as3-slide"><h2>Exercise: Choose the ABC helper functions</h2><div class="ra-stack"><div class="ra-route"><span>Customer sales</span> <b aria-hidden="true">→</b> <span>Cumulative sales</span> <b aria-hidden="true">→</b> <span>Compare to A and B limits</span> <b aria-hidden="true">→</b> <span>Class</span></div>
-<pre class="ra-code"><code>SELECT customer_id, dbo.getCustomerClassification(customer_id) AS class
-FROM dbo.customers;</code></pre>
-<aside class="ra-note">Design getCustomerSales, getCumulativeSales and getABCLevel first. Then call them from getCustomerClassification.</aside></div></article>
+<form class="as3-match" data-abc-match><div class="ra-layout ra-layout--two"><label class="ra-card">Sum discounted sales for one customer<select name="sales"><option value="">Choose a helper</option><option value="threshold">getABCLevel</option><option value="class">getCustomerClassification</option><option value="sales">getCustomerSales</option><option value="cumulative">getCumulativeSales</option></select></label><label class="ra-card">Calculate the sales threshold for a class<select name="threshold"><option value="">Choose a helper</option><option value="threshold">getABCLevel</option><option value="class">getCustomerClassification</option><option value="sales">getCustomerSales</option><option value="cumulative">getCumulativeSales</option></select></label><label class="ra-card">Sum sales for customers with equal or higher sales<select name="cumulative"><option value="">Choose a helper</option><option value="threshold">getABCLevel</option><option value="class">getCustomerClassification</option><option value="sales">getCustomerSales</option><option value="cumulative">getCumulativeSales</option></select></label><label class="ra-card">Return the final ABC class<select name="class"><option value="">Choose a helper</option><option value="threshold">getABCLevel</option><option value="class">getCustomerClassification</option><option value="sales">getCustomerSales</option><option value="cumulative">getCumulativeSales</option></select></label></div><div class="sql-demo__actions"><button class="button" type="submit">Check matches</button>
+<button class="button" type="reset">Reset</button><output role="status"></output></div></form>
+<aside class="ra-note">The final classification calls the cumulative-sales and threshold helpers.</aside>
+<div class="as3-print-only"><p>Sales → <code>getCustomerSales</code> · Threshold → <code>getABCLevel</code><br>
+Cumulative sales → <code>getCumulativeSales</code> · Class → <code>getCustomerClassification</code></p></div></div></article>
 </template>
-<template data-slide lang="en" data-title="ABC helper: Calculate one customer’s sales" data-group="ABC analysis with functions" data-source-slide="17">
-<article class="slide-content ra-slide lecture-slide as3-slide"><h2>ABC helper: Calculate one customer’s sales</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCustomerSales(@customer_id int)
+<template data-slide lang="en" data-title="ABC helper: Calculate one customer’s sales" data-group="ABC analysis with functions" data-source-slide="17" data-sql-example="as3-17">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo"><h2>ABC helper: Calculate one customer’s sales</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCustomerSales(@customer_id int)
 RETURNS decimal(19,4)
 AS
 BEGIN
@@ -255,10 +303,22 @@ BEGIN
           JOIN dbo.order_items AS i ON i.order_id = o.order_id
           WHERE o.customer_id = @customer_id);
 END;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-17" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="3" spellcheck="false">SELECT dbo.getCustomerSales(2) AS sales;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT dbo.getCustomerSales(2) AS sales;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Sales</th></tr></thead><tbody><tr><td>20.00</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Change customer 2 to customer 4.</p>
 <aside class="ra-note">A customer without order items has zero sales.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="ABC helper: Find the sales threshold" data-group="ABC analysis with functions" data-source-slide="18">
-<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>ABC helper: Find the sales threshold</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getABCLevel(@level char(1))
+<template data-slide lang="en" data-title="ABC helper: Find the sales threshold" data-group="ABC analysis with functions" data-source-slide="18" data-sql-example="as3-18">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>ABC helper: Find the sales threshold</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getABCLevel(@level char(1))
 RETURNS decimal(19,6)
 AS
 BEGIN
@@ -270,10 +330,22 @@ BEGIN
           JOIN dbo.order_items AS i ON i.order_id = o.order_id
           WHERE o.customer_id IS NOT NULL);
 END;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-18" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="3" spellcheck="false">SELECT dbo.getABCLevel('A') AS threshold;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT dbo.getABCLevel('A') AS threshold;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Threshold</th></tr></thead><tbody><tr><td>80.00</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Try &#x27;B&#x27; for the 95% threshold.</p>
 <aside class="ra-note">A and B use 80% and 95% of the same customer sales total.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="ABC helper: Calculate cumulative sales" data-group="ABC analysis with functions" data-source-slide="19">
-<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>ABC helper: Calculate cumulative sales</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCumulativeSales(@customer_id int)
+<template data-slide lang="en" data-title="ABC helper: Calculate cumulative sales" data-group="ABC analysis with functions" data-source-slide="19" data-sql-example="as3-19">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>ABC helper: Calculate cumulative sales</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCumulativeSales(@customer_id int)
 RETURNS decimal(19,4)
 AS
 BEGIN
@@ -283,10 +355,22 @@ BEGIN
           CROSS APPLY (VALUES (dbo.getCustomerSales(c.customer_id))) AS sales(value)
           WHERE sales.value &gt;= @minimum);
 END;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-19" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="3" spellcheck="false">SELECT dbo.getCumulativeSales(4) AS cumulative_sales;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT dbo.getCumulativeSales(4) AS cumulative_sales;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Cumulative sales</th></tr></thead><tbody><tr><td>100.00</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Try customers 5 and 6. Their cumulative sales match customer 4.</p>
 <aside class="ra-note">Include all customers with the same or larger values, so ties are treated as a group.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="ABC helper: Return the classification" data-group="ABC analysis with functions" data-source-slide="20">
-<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>ABC helper: Return the classification</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCustomerClassification(@customer_id int)
+<template data-slide lang="en" data-title="ABC helper: Return the classification" data-group="ABC analysis with functions" data-source-slide="20" data-sql-example="as3-20">
+<article class="slide-content ra-slide lecture-slide sql-demo lecture-demo as3-slide as3-demo lecture-compact"><h2>ABC helper: Return the classification</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCustomerClassification(@customer_id int)
 RETURNS char(1)
 AS
 BEGIN
@@ -298,6 +382,27 @@ BEGIN
               WHEN @sum &lt;= dbo.getABCLevel(&#x27;B&#x27;) THEN &#x27;B&#x27;
               ELSE &#x27;C&#x27; END;
 END;</code></pre>
+<div class="sql-demo__grid">
+<form class="sql-demo__panel" data-sql-form data-sql-example="as3-20" data-sql-dataset="advanced-sql">
+  <label class="sql-demo__label">SQL query<textarea name="sql" rows="6" spellcheck="false">SELECT customer_id,
+  dbo.getCustomerClassification(customer_id) AS class
+FROM dbo.customers
+WHERE customer_id IN (2, 3)
+ORDER BY customer_id;</textarea></label>
+  <pre class="lecture-demo__printed-query"><code>SELECT customer_id,
+  dbo.getCustomerClassification(customer_id)
+    AS class
+FROM dbo.customers
+WHERE customer_id IN (2, 3)
+ORDER BY customer_id;</code></pre>
+  <div class="sql-demo__actions"><button type="submit" class="button">Run query</button><button type="reset" class="button">Reset example</button></div>
+</form>
+<section class="sql-demo__panel sql-demo__result ra-table-frame">
+  <h3>Query result</h3><p role="status" data-sql-feedback>Example result</p>
+  <div class="sql-demo__table" data-sql-output><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Customer ID</th><th scope="col">Class</th></tr></thead><tbody><tr><td>2</td><td>A</td></tr><tr><td>3</td><td>B</td></tr></tbody></table></div>
+</section>
+</div>
+<p class="sql-demo__tip"><strong>Try it</strong> Replace 2 and 3 with 4 and 5 to compare customers with equal sales.</p>
 <aside class="ra-note">The helpers illustrate decomposition into routines. For a full report, the set-based query calculates classifications together.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="A cursor iterates over a query result" data-group="Cursors" data-source-slide="21">
@@ -381,16 +486,36 @@ BEGIN
 END;</code></pre></section></div>
 <aside class="ra-note">Close and deallocate the cursor after either loop.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Triggers" data-group="Triggers" data-source-slide="29" data-source-hidden="true">
-<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Triggers</h2><div class="ra-stack"><aside class="ra-note">Run a rule automatically when a data change occurs.</aside></div></article>
-</template>
+
 <template data-slide lang="en" data-title="What is a trigger?" data-group="Triggers" data-source-slide="30">
-<article class="slide-content ra-slide lecture-slide as3-slide"><h2>What is a trigger?</h2><div class="ra-stack"><p>A DML trigger is registered on a table or view and runs automatically for a defined data modification event.</p>
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>What is a trigger?</h2><div class="ra-stack"><p><strong>Run a rule automatically when a data change occurs.</strong> A DML trigger is registered on a table or view for a specific data modification event.</p>
 <div class="ra-route"><span>Event</span> <b aria-hidden="true">→</b> <span>Condition</span> <b aria-hidden="true">→</b> <span>Action</span></div>
 <div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Integrity</h3><p>Apply rules involving several rows or tables.</p></section>
 <section class="ra-card"><h3>Auditing</h3><p>Record the previous or new values when a change occurs.</p></section>
 <section class="ra-card"><h3>Propagation</h3><p>Update related data when the event requires it.</p></section></div></div></article>
 </template>
+<template data-slide lang="en" data-title="Watch an INSERT trigger fire" data-group="Triggers" data-trigger-demo="audit">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact as3-trigger" data-trigger-demo="audit">
+<div><h2>Watch an INSERT trigger fire</h2><div class="ra-stack"><p>Choose the trigger mode, insert Cargo Bike, then inspect the two SELECT results.</p>
+<pre class="ra-code"><code>CREATE TRIGGER dbo.audit_new_product ON dbo.trigger_products
+AFTER INSERT AS
+  INSERT dbo.product_audit SELECT product_id FROM inserted;</code></pre>
+<div class="as3-audit-commands">
+<pre class="ra-code" data-trigger-statement>ENABLE TRIGGER dbo.audit_new_product ON dbo.trigger_products;</pre>
+<pre class="ra-code"><code>INSERT dbo.trigger_products VALUES (103, 'Cargo Bike', 900);
+SELECT * FROM dbo.trigger_products;
+SELECT * FROM dbo.product_audit;</code></pre></div>
+<div class="as3-trigger-controls sql-demo__actions"><label>Trigger <select data-trigger-mode><option value="enabled">Enabled</option><option value="disabled">Disabled</option></select></label>
+<button type="button" class="button" data-trigger-action="run">Run INSERT</button>
+<button type="button" class="button" data-trigger-action="select" disabled>Run SELECT</button>
+<button type="button" class="button" data-trigger-action="reset">Reset example</button></div>
+<p class="as3-trigger-feedback" role="status" data-trigger-feedback>Example result · trigger enabled</p>
+<div class="ra-layout ra-layout--two"><section class="ra-table-frame as3-snapshot"><h3>Products <small data-row-count>3 rows</small></h3>
+<div data-trigger-output="products"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>600.00</td></tr><tr><td>102</td><td>City Bike</td><td>450.00</td></tr><tr><td>103</td><td>Cargo Bike</td><td>900.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>Product audit <small data-row-count>1 row</small></h3>
+<div data-trigger-output="audit"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th></tr></thead><tbody><tr><td>103</td></tr></tbody></table></div></section></div>
+<aside class="ra-note">Both modes insert Cargo Bike. Only the enabled trigger writes its ID to the audit table.</aside></div></div></article>
+</template>
+
 <template data-slide lang="en" data-title="Example: Check a required delivery date" data-group="Triggers" data-source-slide="31">
 <article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Example: Check a required delivery date</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE TRIGGER dbo.DeliveryInFuture ON dbo.orders
 INSTEAD OF INSERT AS
@@ -411,14 +536,47 @@ END;</code></pre>
 <section class="ra-card"><h3>AFTER</h3><p>Run after the triggering statement and constraint checks succeed, within the transaction.</p></section></div>
 <aside class="ra-note">SQL Server supports AFTER DML triggers on tables. INSTEAD OF triggers also support views, subject to view restrictions.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="The inserted table" data-group="Triggers" data-source-slide="33">
-<article class="slide-content ra-slide lecture-slide as3-slide"><h2>The inserted table</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>New row versions</caption><thead><tr><th scope="col">Timing</th><th scope="col">INSERT</th><th scope="col">UPDATE</th><th scope="col">DELETE</th></tr></thead><tbody><tr><td>INSTEAD OF</td><td>Proposed inserted rows</td><td>Proposed new versions</td><td>Empty</td></tr><tr><td>AFTER</td><td>Newly inserted rows</td><td>New versions after update</td><td>Empty</td></tr></tbody></table></div>
-<aside class="ra-note">A single INSERT or UPDATE can affect many rows. Read inserted as a set.</aside></div></article>
+<template data-slide lang="en" data-title="The inserted table" data-group="Triggers" data-trigger-demo="insert" data-source-slide="33">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact as3-trigger" data-trigger-demo="insert">
+<div><h2>The inserted table</h2><div class="ra-stack"><p>Insert Cargo Bike into the two-product catalog.</p>
+<pre class="ra-code"><code>INSERT dbo.trigger_products VALUES (103, 'Cargo Bike', 900);</code></pre>
+<div class="as3-trigger-controls sql-demo__actions"><button type="button" class="button" data-trigger-action="run">Run INSERT</button>
+<button type="button" class="button" data-trigger-action="reset">Reset example</button></div>
+<p class="as3-trigger-feedback" role="status" data-trigger-feedback>Example result · start with Trail Bike at 600.00 and City Bike at 450.00.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-table-frame as3-snapshot"><h3>Products after INSERT <small data-row-count>3 rows</small></h3>
+<div data-trigger-output="products"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>600.00</td></tr><tr><td>102</td><td>City Bike</td><td>450.00</td></tr><tr><td>103</td><td>Cargo Bike</td><td>900.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>inserted <small data-row-count>1 row</small></h3>
+<div data-trigger-output="inserted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>103</td><td>Cargo Bike</td><td>900.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>deleted <small data-row-count>0 rows</small></h3>
+<div data-trigger-output="deleted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody></tbody></table></div></section></div>
+<aside class="ra-note">In an AFTER INSERT trigger, inserted contains the new row. The deleted table is empty.</aside></div></div></article>
 </template>
-<template data-slide lang="en" data-title="The deleted table" data-group="Triggers" data-source-slide="34">
-<article class="slide-content ra-slide lecture-slide as3-slide"><h2>The deleted table</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Old row versions</caption><thead><tr><th scope="col">Timing</th><th scope="col">INSERT</th><th scope="col">UPDATE</th><th scope="col">DELETE</th></tr></thead><tbody><tr><td>INSTEAD OF</td><td>Empty</td><td>Old versions targeted by update</td><td>Rows targeted for deletion</td></tr><tr><td>AFTER</td><td>Empty</td><td>Versions before update</td><td>Rows just deleted</td></tr></tbody></table></div>
-<aside class="ra-note">For an UPDATE, use the primary key to relate the previous and new versions when that key is unchanged.</aside></div></article>
+
+<template data-slide lang="en" data-title="The deleted table" data-group="Triggers" data-trigger-demo="delete" data-source-slide="34">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact as3-trigger" data-trigger-demo="delete">
+<div><h2>The deleted table</h2><div class="ra-stack"><p>Delete City Bike from the original catalog.</p>
+<pre class="ra-code"><code>DELETE dbo.trigger_products WHERE product_id = 102;</code></pre>
+<div class="as3-trigger-controls sql-demo__actions"><button type="button" class="button" data-trigger-action="run">Run DELETE</button>
+<button type="button" class="button" data-trigger-action="reset">Reset example</button></div>
+<p class="as3-trigger-feedback" role="status" data-trigger-feedback>Example result · start with Trail Bike at 600.00 and City Bike at 450.00.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-table-frame as3-snapshot"><h3>Products after DELETE <small data-row-count>1 row</small></h3>
+<div data-trigger-output="products"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>600.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>inserted <small data-row-count>0 rows</small></h3>
+<div data-trigger-output="inserted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>deleted <small data-row-count>1 row</small></h3>
+<div data-trigger-output="deleted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>102</td><td>City Bike</td><td>450.00</td></tr></tbody></table></div></section></div>
+<aside class="ra-note">In an AFTER DELETE trigger, deleted contains the old row. The inserted table is empty.</aside></div></div></article>
 </template>
+<template data-slide lang="en" data-title="UPDATE fills both tables" data-group="Triggers" data-trigger-demo="update">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact as3-trigger" data-trigger-demo="update">
+<div><h2>UPDATE fills both tables</h2><div class="ra-stack"><p>Change the price of Trail Bike in the original catalog.</p>
+<pre class="ra-code"><code>UPDATE dbo.trigger_products SET list_price = 650 WHERE product_id = 101;</code></pre>
+<div class="as3-trigger-controls sql-demo__actions"><button type="button" class="button" data-trigger-action="run">Run UPDATE</button>
+<button type="button" class="button" data-trigger-action="reset">Reset example</button></div>
+<p class="as3-trigger-feedback" role="status" data-trigger-feedback>Example result · start with Trail Bike at 600.00 and City Bike at 450.00.</p>
+<div class="ra-layout ra-layout--three"><section class="ra-table-frame as3-snapshot"><h3>Products after UPDATE <small data-row-count>2 rows</small></h3>
+<div data-trigger-output="products"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>650.00</td></tr><tr><td>102</td><td>City Bike</td><td>450.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>inserted <small data-row-count>1 row</small></h3>
+<div data-trigger-output="inserted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>650.00</td></tr></tbody></table></div></section><section class="ra-table-frame as3-snapshot"><h3>deleted <small data-row-count>1 row</small></h3>
+<div data-trigger-output="deleted"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Product ID</th><th scope="col">Product name</th><th scope="col">Price</th></tr></thead><tbody><tr><td>101</td><td>Trail Bike</td><td>600.00</td></tr></tbody></table></div></section></div>
+<aside class="ra-note">The unchanged product_id links the old version in deleted to the new version in inserted.</aside></div></div></article>
+</template>
+
 <template data-slide lang="en" data-title="Rollback from an AFTER trigger" data-group="Triggers" data-source-slide="35">
 <article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Rollback from an AFTER trigger</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE TRIGGER dbo.no_negative_prices ON dbo.products
 AFTER INSERT, UPDATE AS
@@ -454,7 +612,8 @@ BEGIN
   JOIN dbo.brands AS b ON p.brand_id = b.brand_id
   JOIN dbo.categories AS c ON p.category_id = c.category_id;
 END;</code></pre>
-<aside class="ra-note">The single INSERT … SELECT archives every row from deleted. If the triggering transaction is rolled back, its archive writes roll back too.</aside></div></article>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><thead><tr><th scope="col">Attempt</th><th scope="col">Foreign key from order items</th><th scope="col">Product / archive</th></tr></thead><tbody><tr><td>Delete an unreferenced product</td><td>No referencing row</td><td>Removed / one archive row</td></tr><tr><td>Delete a product in an order</td><td>Referencing row exists</td><td>Kept / no archive row</td></tr></tbody></table></div>
+<aside class="ra-note">With a non-cascading foreign key, a rejected DELETE never reaches the AFTER trigger. A rollback undoes both the deletion and its archive write.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="Exercise: One favourite food per animal" data-group="Triggers" data-source-slide="38">
 <article class="slide-content ra-slide lecture-slide as3-slide"><h2>Exercise: One favourite food per animal</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Animals</caption><thead><tr><th scope="col">name</th><th scope="col">birthday</th><th scope="col">weight</th></tr></thead><tbody><tr><td>ape</td><td>2009-03-01</td><td>40</td></tr><tr><td>rino</td><td>2001-12-24</td><td>870</td></tr></tbody></table></div>
