@@ -8,6 +8,7 @@
   --stage: #eeece8;
   --line: #dedbd5;
   --accent: #e67812;
+  --sql-keyword: #1760db;
   --accent-dark: color-mix(in srgb, var(--accent) 64%, #251204);
   --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--paper));
   --accent-border: color-mix(in srgb, var(--accent) 55%, var(--paper));
@@ -624,7 +625,7 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
   font-size: 1.83cqw;
 }
 .sql-demo__label { display: block; font-size: 2.15cqw; font-weight: 720; }
-.sql-demo__label textarea {
+.sql-demo__label :is(textarea, .sql-editor__mirror) {
   display: block;
   width: 100%;
   margin-top: .65cqw;
@@ -637,6 +638,27 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
   white-space: pre;
 }
 .sql-demo__label textarea:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.sql-keyword { color: var(--sql-keyword); }
+.sql-editor { position: relative; margin-top: .65cqw; }
+.sql-demo__label .sql-editor :is(textarea, .sql-editor__mirror) { margin-top: 0; tab-size: 4; }
+.sql-demo__label .sql-editor__mirror {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sql-demo__label .sql-editor textarea {
+  position: relative;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--ink);
+}
+.sql-editor textarea::selection { color: transparent; background: color-mix(in srgb, var(--sql-keyword) 22%, transparent); }
+@media (forced-colors: active) {
+  .sql-demo__label .sql-editor textarea { color: CanvasText; background: Canvas; caret-color: CanvasText; }
+  .sql-editor__mirror { visibility: hidden; }
+  .sql-editor textarea::selection { color: HighlightText; background: Highlight; }
+}
 .sql-demo__actions { display: flex; flex-wrap: wrap; gap: .55cqw; margin-top: .75cqw; }
 .sql-demo__actions .button { min-height: 3.2cqw; padding: .35cqw .8cqw; font-size: 1.64cqw; }
 .sql-demo__result h3 { margin: 0 0 .65cqw; font-size: 2.15cqw; }
@@ -875,7 +897,7 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
 .ch03-slide table.ra-table th:first-child { white-space: nowrap; }
 .ch03-slide .ra-equation { font-size: 2.7cqw; }
 .native-slide .ch03-demo .sql-demo__lead { font-size: 2.2cqw; margin-bottom: 1.55cqw; }
-.ch03-demo .sql-demo__label textarea { font-size: 1.4cqw; }
+.ch03-demo .sql-demo__label :is(textarea, .sql-editor__mirror) { font-size: 1.4cqw; }
 .ch03-demo .sql-demo__tip { margin-top: 1cqw; }
 .ch03-demo .ch03-original {
   color: var(--muted);
@@ -884,7 +906,7 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
   white-space: normal;
 }
 @media (max-width: 650px) {
-  .script-slide .ch03-demo :is(.sql-demo__label textarea, .ch03-original) { font-size: .88rem; }
+  .script-slide .ch03-demo :is(.sql-demo__label :is(textarea, .sql-editor__mirror), .ch03-original) { font-size: .88rem; }
 }
 
 /* Relational database design */
@@ -1096,7 +1118,7 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
   font-size: 2.2cqw;
   margin-bottom: 1.55cqw;
 }
-.lecture-demo .sql-demo__label textarea { font-size: 1.4cqw; }
+.lecture-demo .sql-demo__label :is(textarea, .sql-editor__mirror) { font-size: 1.4cqw; }
 .lecture-demo .sql-demo__tip { margin-top: 1cqw; }
 .as1-slide .as1-schema {
   display: grid;
@@ -1115,7 +1137,7 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
 .as1-slide.lecture-compact .ra-table th,
 .as1-slide.lecture-compact .ra-table td { padding-inline: .5cqw; }
 @media (max-width: 600px) {
-  .script-slide .lecture-demo .sql-demo__label textarea { font-size: .88rem; }
+  .script-slide .lecture-demo .sql-demo__label :is(textarea, .sql-editor__mirror) { font-size: .88rem; }
 }
 
 /* Advanced SQL · recursion and division */
@@ -1148,7 +1170,7 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
 .as2-slide .ra-table td { white-space: normal; }
 .lecture-demo__printed-query { display: none; }
 @media print {
-  .sql-demo:has(.lecture-demo__printed-query) :is(textarea, .sql-demo__actions) { display: none; }
+  .sql-demo:has(.lecture-demo__printed-query) :is(textarea, .sql-editor, .sql-demo__actions) { display: none; }
   .sql-demo:has(.lecture-demo__printed-query) .lecture-demo__printed-query {
     display: block;
     margin: .55cqw 0 0;

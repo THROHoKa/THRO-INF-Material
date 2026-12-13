@@ -6,7 +6,7 @@
 .as3-demo .ra-code,
 .as3-trigger .ra-code { font-size: 1.4cqw; line-height: 1.22; }
 .as3-demo .sql-demo__panel { padding: .8cqw 1cqw; }
-.as3-demo .sql-demo__label textarea {
+.as3-demo .sql-demo__label :is(textarea, .sql-editor__mirror) {
   min-height: 5.2cqw;
   height: auto;
   padding: .5cqw;

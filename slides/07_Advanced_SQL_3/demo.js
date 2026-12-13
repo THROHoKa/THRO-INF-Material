@@ -81,9 +81,9 @@ document.addEventListener("change", event => {
   if (!mode) return;
   const demo = mode.closest("[data-trigger-demo]");
   const statement = demo.querySelector("[data-trigger-statement]");
-  statement.textContent = mode.value === "enabled"
+  highlightSqlCode(statement, mode.value === "enabled"
     ? "ENABLE TRIGGER dbo.audit_new_product ON dbo.trigger_products;"
-    : "DISABLE TRIGGER dbo.audit_new_product ON dbo.trigger_products;";
+    : "DISABLE TRIGGER dbo.audit_new_product ON dbo.trigger_products;");
 });
 
 document.addEventListener("submit", event => {

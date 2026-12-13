@@ -6,6 +6,7 @@ Dieses Dokument gilt für alle englischsprachigen HTML-Foliensätze der Vorlesun
 
 - Die TH-Rosenheim-Landingpage ist die visuelle Referenz. Verwende Orange für Akzente und Kapitelstarts, Weiß für Folienflächen, Anthrazit für Text und helle Grau- und Orangetöne für Tabellen, Karten und Hinweise.
 - Das verbindliche Styling steht in [`slides/theme.css`](slides/theme.css). `--accent` ist derzeit `#e67812`, `--ink` ist `#252525`. Helle und dunkle Akzentvarianten leiten sich von der Hauptfarbe ab. Ändere Farben, Schriftgrößen und Abstände dort. Alle eingebundenen Foliensätze übernehmen die Änderung beim Neuladen.
+- Verwende ein kräftiges Blau (`#1760db`, `--sql-keyword`) für SQL-Schlüsselwörter in Codeblöcken, Inline-Beispielen und editierbaren Abfragen. Diese Farbe gilt auch im PDF. Die Groß- und Kleinschreibung bleibt wie im SQL-Beispiel. Bezeichner, Zeichenketten und Kommentare bleiben in der normalen Codefarbe.
 - Nutze die gemeinsame Schrift und das Folienformat **13:9**. Inhaltsfolien haben eine linksbündige, dunkle Überschrift mit einem kurzen orangefarbenen Strich darüber. Halte die Ränder großzügig und die Abstände zwischen vergleichbaren Elementen einheitlich.
 - Kürze Fließtext, wenn ein konkretes Beispiel denselben Sachverhalt erklärt. Beschriftungen benennen die Daten, Schritte oder Beziehungen, die man beim Vortrag tatsächlich sehen soll.
 

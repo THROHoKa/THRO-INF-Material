@@ -107,7 +107,7 @@
 <section class="ra-card"><h3>Durability</h3><p>Committed changes survive the failures covered by the DBMS durability guarantees.</p></section></div></div></article>
 </template>
 <template data-slide lang="en" data-title="Transaction control" data-group="Transactions and ACID" data-source-slide="8">
-<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Transaction control</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>SQL Server transaction lifecycle</caption><thead><tr><th scope="col">Command or mode</th><th scope="col">Effect</th></tr></thead><tbody><tr><td>BEGIN TRANSACTION</td><td>Start an explicit unit of work.</td></tr><tr><td>COMMIT</td><td>End the unit successfully.</td></tr><tr><td>ROLLBACK</td><td>Undo the unit’s changes.</td></tr><tr><td>Autocommit</td><td>Each individual statement runs in its own transaction by default.</td></tr></tbody></table></div>
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>Transaction control</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>SQL Server transaction lifecycle</caption><thead><tr><th scope="col">Command or mode</th><th scope="col">Effect</th></tr></thead><tbody><tr><td data-sql>BEGIN TRANSACTION</td><td>Start an explicit unit of work.</td></tr><tr><td data-sql>COMMIT</td><td>End the unit successfully.</td></tr><tr><td data-sql>ROLLBACK</td><td>Undo the unit’s changes.</td></tr><tr><td>Autocommit</td><td>Each individual statement runs in its own transaction by default.</td></tr></tbody></table></div>
 <aside class="ra-note">Some modes start transactions implicitly. Use explicit boundaries in the following examples so you can see which statements are grouped.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="Example: A transfer must preserve the total" data-group="Transactions and ACID" data-source-slide="9">
@@ -118,12 +118,12 @@ COMMIT;</code></pre>
 <aside class="ra-note">Between the two statements the total is temporarily €200 lower in this transaction. At commit, the debit and credit balance. The example assumes both accounts exist.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="The simplified read/write model" data-group="Transactions and ACID" data-source-slide="10">
-<article class="slide-content ra-slide lecture-slide tm-slide"><h2>The simplified read/write model</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>T · €200 from K1 to K2</h3><pre class="ra-code"><code>read(K1, x); x := x - 200
+<article class="slide-content ra-slide lecture-slide tm-slide"><h2>The simplified read/write model</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>T · €200 from K1 to K2</h3><pre class="ra-code" data-non-sql><code>read(K1, x); x := x - 200
 write(x, K1)
 read(K2, y); y := y + 200
 write(y, K2)
 commit</code></pre></section>
-<section class="ra-card"><h3>S · €100 from K1 to K3</h3><pre class="ra-code"><code>read(K1, u); u := u - 100
+<section class="ra-card"><h3>S · €100 from K1 to K3</h3><pre class="ra-code" data-non-sql><code>read(K1, u); u := u - 100
 write(u, K1)
 read(K3, v); v := v + 100
 write(v, K3)

@@ -193,8 +193,8 @@
 <article class="slide-content ra-slide ch03-slide"><h2>SQL DDL · Core statements</h2>
 <div class="ra-stack">
 <div class="ra-table-frame"><table class="ra-table"><caption>Changes to the schema</caption><thead><tr><th scope="col">Statement</th><th scope="col">Effect</th><th scope="col">Data dictionary</th></tr></thead><tbody>
-<tr><td>CREATE TABLE</td><td>Creates an empty relation and defines its constraints.</td><td>Adds a schema entry.</td></tr>
-<tr><td>ALTER TABLE</td><td>Changes columns or constraints on an existing relation.</td><td>Updates metadata.</td></tr>
+<tr><td data-sql>CREATE TABLE</td><td>Creates an empty relation and defines its constraints.</td><td>Adds a schema entry.</td></tr>
+<tr><td data-sql>ALTER TABLE</td><td>Changes columns or constraints on an existing relation.</td><td>Updates metadata.</td></tr>
 <tr><td>DROP TABLE</td><td>Removes a relation, subject to dependencies.</td><td>Removes its schema entry.</td></tr>
 </tbody></table></div>
 </div>
@@ -397,8 +397,8 @@ CREATE TABLE owner (
 <div class="ra-stack">
 <div class="ra-table-frame"><table class="ra-table"><caption>Set independently for ON UPDATE and ON DELETE</caption><thead><tr><th scope="col">Action</th><th scope="col">Effect on referencing rows</th></tr></thead><tbody>
 <tr><td>CASCADE</td><td>Propagates a key change or deletes the dependent rows.</td></tr>
-<tr><td>SET NULL</td><td>Clears the reference. The foreign-key columns must allow NULL.</td></tr>
-<tr><td>SET DEFAULT</td><td>Uses the default. The resulting reference still has to satisfy the constraint.</td></tr>
+<tr><td data-sql>SET NULL</td><td>Clears the reference. The foreign-key columns must allow NULL.</td></tr>
+<tr><td data-sql>SET DEFAULT</td><td>Uses the default. The resulting reference still has to satisfy the constraint.</td></tr>
 <tr><td>NO ACTION</td><td>Default. A parent change that would violate the constraint is rejected.</td></tr>
 </tbody></table></div>
 </div>
@@ -658,12 +658,12 @@ FROM person;</code></pre></section>
 <article class="slide-content ra-slide ch03-slide"><h2>The SELECT–FROM–WHERE block</h2>
 <div class="ra-stack">
 <div class="ra-table-frame"><table class="ra-table"><caption>The core clauses and their extensions</caption><thead><tr><th scope="col">Clause</th><th scope="col">Role</th></tr></thead><tbody>
-<tr><td>SELECT</td><td>Project output expressions, including functions and aggregates.</td></tr>
-<tr><td>FROM</td><td>Choose input relations, aliases and joins.</td></tr>
-<tr><td>WHERE</td><td>Keep rows that meet a condition; predicates can use subqueries.</td></tr>
-<tr><td>GROUP BY</td><td>Group input rows for aggregates.</td></tr>
-<tr><td>HAVING</td><td>Filter groups.</td></tr>
-<tr><td>ORDER BY</td><td>Order the result for presentation.</td></tr>
+<tr><td data-sql>SELECT</td><td>Project output expressions, including functions and aggregates.</td></tr>
+<tr><td data-sql>FROM</td><td>Choose input relations, aliases and joins.</td></tr>
+<tr><td data-sql>WHERE</td><td>Keep rows that meet a condition; predicates can use subqueries.</td></tr>
+<tr><td data-sql>GROUP BY</td><td>Group input rows for aggregates.</td></tr>
+<tr><td data-sql>HAVING</td><td>Filter groups.</td></tr>
+<tr><td data-sql>ORDER BY</td><td>Order the result for presentation.</td></tr>
 </tbody></table></div>
 </div>
 </article>
@@ -675,9 +675,9 @@ FROM person;</code></pre></section>
 <div class="ra-stack">
 <div class="ra-route"><span>FROM · input tables</span><b aria-hidden="true">→</b><span>WHERE · matching rows</span><b aria-hidden="true">→</b><span>SELECT · output columns</span></div>
 <div class="ra-table-frame"><table class="ra-table"><caption>Shape of the result</caption><thead><tr><th scope="col">Part</th><th scope="col">Contribution</th></tr></thead><tbody>
-<tr><td>FROM</td><td>Base relations and join conditions determine candidate rows.</td></tr>
-<tr><td>WHERE</td><td>Evaluates the condition for each candidate row.</td></tr>
-<tr><td>SELECT</td><td>Defines the result column names and computes values for the retained rows.</td></tr>
+<tr><td data-sql>FROM</td><td>Base relations and join conditions determine candidate rows.</td></tr>
+<tr><td data-sql>WHERE</td><td>Evaluates the condition for each candidate row.</td></tr>
+<tr><td data-sql>SELECT</td><td>Defines the result column names and computes values for the retained rows.</td></tr>
 </tbody></table></div>
 <p class="ra-note">A view stores a query definition that can be used again as a named relation.</p>
 </div>
@@ -1022,10 +1022,10 @@ SELECT CAST(name AS CHAR(256)) FROM students;</code></pre></section>
 <div class="ra-stack">
 <div class="ra-stack">
 <div class="ra-table-frame"><table class="ra-table"><caption>Same column count, compatible types</caption><thead><tr><th scope="col">Operator</th><th scope="col">Rows kept</th></tr></thead><tbody>
-<tr><td>UNION</td><td>Rows in either input, with duplicates removed.</td></tr>
-<tr><td>UNION ALL</td><td>All rows, including duplicates.</td></tr>
-<tr><td>INTERSECT</td><td>Rows present in both inputs.</td></tr>
-<tr><td>EXCEPT</td><td>Rows from the first input absent from the second.</td></tr>
+<tr><td data-sql>UNION</td><td>Rows in either input, with duplicates removed.</td></tr>
+<tr><td data-sql>UNION ALL</td><td>All rows, including duplicates.</td></tr>
+<tr><td data-sql>INTERSECT</td><td>Rows present in both inputs.</td></tr>
+<tr><td data-sql>EXCEPT</td><td>Rows from the first input absent from the second.</td></tr>
 </tbody></table></div>
 <div class="ra-layout ra-layout--two">
 <section class="ra-card"><h3>Matching result schemas</h3><pre class="ra-code ch03-code"><code>SELECT name FROM profs
@@ -1045,14 +1045,14 @@ SELECT name FROM students;</code></pre></section>
 <article class="slide-content ra-slide ch03-slide"><h2>Summary · The SQL core</h2>
 <div class="ra-stack">
 <div class="ra-table-frame"><table class="ra-table"><caption>Relational operations and their SQL counterparts</caption><thead><tr><th scope="col">Relational algebra</th><th scope="col">SQL</th></tr></thead><tbody>
-<tr><td>Projection</td><td>SELECT DISTINCT</td></tr>
-<tr><td>Selection</td><td>WHERE</td></tr>
-<tr><td>Cross product</td><td>CROSS JOIN or a comma-separated FROM list</td></tr>
-<tr><td>Join</td><td>JOIN … ON or FROM with a matching WHERE condition</td></tr>
-<tr><td>Renaming</td><td>Aliases with AS</td></tr>
-<tr><td>Difference</td><td>EXCEPT</td></tr>
-<tr><td>Intersection</td><td>INTERSECT</td></tr>
-<tr><td>Union</td><td>UNION</td></tr>
+<tr><td>Projection</td><td data-sql>SELECT DISTINCT</td></tr>
+<tr><td>Selection</td><td data-sql>WHERE</td></tr>
+<tr><td>Cross product</td><td><span data-sql>CROSS JOIN</span> or a comma-separated <span data-sql>FROM</span> list</td></tr>
+<tr><td>Join</td><td><span data-sql>JOIN … ON</span> or <span data-sql>FROM</span> with a matching <span data-sql>WHERE</span> condition</td></tr>
+<tr><td>Renaming</td><td>Aliases with <span data-sql>AS</span></td></tr>
+<tr><td>Difference</td><td data-sql>EXCEPT</td></tr>
+<tr><td>Intersection</td><td data-sql>INTERSECT</td></tr>
+<tr><td>Union</td><td data-sql>UNION</td></tr>
 </tbody></table></div>
 </div>
 </article>

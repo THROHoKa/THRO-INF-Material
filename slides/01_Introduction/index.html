@@ -427,7 +427,7 @@ ORDER BY Price;</code></pre></section>
 <div class="ra-stack intro-tight">
 <div class="intro-wire intro-wire--three"><div class="intro-wire-node"><span class="intro-node-icon intro-node-icon--client" aria-hidden="true"></span><h3>Client</h3><p>Presentation</p></div><div class="intro-wire-arrow"><span aria-hidden="true">→</span>HTTP request<span aria-hidden="true">←</span>JSON response</div><div class="intro-wire-node"><span class="intro-node-icon intro-node-icon--server" aria-hidden="true"></span><h3>Application server</h3><p>Business logic and SQL driver</p></div><div class="intro-wire-arrow"><span aria-hidden="true">→</span>SQL + parameter<span aria-hidden="true">←</span>Result rows</div><div class="intro-wire-node"><img src="images/database.png" width="178" height="233" alt=""><h3>Database server</h3><p>Query execution</p></div></div>
 <div class="intro-messages"><div class="ra-layout ra-layout--three">
-<section class="ra-card"><h3>Browser ↔ app</h3><pre class="ra-code intro-app-query"><code>GET /products?priceLt=3.00
+<section class="ra-card"><h3>Browser ↔ app</h3><pre class="ra-code intro-app-query" data-non-sql><code>GET /products?priceLt=3.00
 
 200 OK
 [
@@ -568,7 +568,7 @@ ORDER BY price;</code></pre>
   <tr><td class=ra-cell-mark>1001</td><td class=ra-cell-mark>2001</td></tr>
 </tbody></table></div></section>
 <section class="ra-card"><h3>Entity–relationship model</h3><div class="intro-er"><b>Product</b><span>many ↕ many<br>contains</span><b>Ingredient</b></div><p class="intro-footnote">The relationship has a proportion attribute.</p></section>
-<section class="ra-card"><h3>Key-value store</h3><pre class="ra-code intro-app-query"><code>Key
+<section class="ra-card"><h3>Key-value store</h3><pre class="ra-code intro-app-query" data-non-sql><code>Key
 product:1001
 
 Value

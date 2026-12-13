@@ -180,7 +180,7 @@ GROUP BY o.store_id;</code></pre>
 <article class="slide-content ra-slide lecture-slide as4-slide"><h2>Assign rights: Who can do what?</h2><div class="ra-stack"><div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Who?</h3><p>A user or role.</p></section>
 <section class="ra-card"><h3>What operation?</h3><p>SELECT, INSERT, UPDATE, DELETE or another specific permission.</p></section>
 <section class="ra-card"><h3>On what?</h3><p>A securable such as a table or view.</p></section></div>
-<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>One rule</caption><thead><tr><th scope="col">Principal</th><th scope="col">Permission</th><th scope="col">Object</th></tr></thead><tbody><tr><td>store_managers</td><td>SELECT</td><td>dbo.v_store_turnover</td></tr></tbody></table></div></div></article>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>One rule</caption><thead><tr><th scope="col">Principal</th><th scope="col">Permission</th><th scope="col">Object</th></tr></thead><tbody><tr><td>store_managers</td><td data-sql>SELECT</td><td>dbo.v_store_turnover</td></tr></tbody></table></div></div></article>
 </template>
 <template data-slide lang="en" data-title="Grant rights in Transact-SQL" data-group="Access control" data-source-slide="17">
 <article class="slide-content ra-slide lecture-slide as4-slide"><h2>Grant rights in Transact-SQL</h2><div class="ra-stack"><pre class="ra-code"><code>GRANT SELECT ON OBJECT::dbo.v_store_turnover TO store_managers;</code></pre>

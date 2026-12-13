@@ -1,5 +1,91 @@
 "use strict";
 
+// SQL and the T-SQL and PostgreSQL syntax used in the lecture.
+const sqlKeywords = new Set(`
+  ADD AFTER ALL ALTER ALWAYS AND ANY AS ASC ASSERTION AUTHORIZATION BEFORE BEGIN BETWEEN BIGINT BINARY BIT BOOLEAN BREAK
+  BY CALL CASCADE CASE CAST CHAR CHARACTER CHECK CLOSE COLLATE COLUMN COMMENT COMMIT COMMITTED COMPUTE
+  CONSTRAINT CONTINUE CREATE CROSS CURRENT CURRENT_DATE CURRENT_TIME CURRENT_TIMESTAMP CURRENT_USER CURSOR
+  DATABASE DATE DATETIME DATETIME2 DATETIMEOFFSET DEALLOCATE DEC DECIMAL DECLARE DEFAULT DEFERRABLE DELETE
+  DENY DESC DISABLE DISTINCT DOMAIN DOUBLE DROP ELSE ENABLE END ESCAPE EXCEPT EXEC EXECUTE EXISTS FETCH
+  FIRST FLOAT FOLLOWING FOR FOREIGN FROM FULL FUNCTION GENERATED GLOBAL GO GRANT GROUP GROUPING HAVING
+  IDENTITY IDENTITY_INSERT IF IN INDEX INNER INOUT INSERT INSTEAD INT INTEGER INTERSECT INTERVAL INTO IS
+  ISNULL ISOLATION JOIN KEY LANGUAGE LAST LEFT LEVEL LIKE LIMIT LOCAL LOCK LOGIN MATCH MERGE MONEY NATIONAL
+  NATURAL NCHAR NEXT NO NOCHECK NOCOUNT NONE NOT NULL NULLS NUMERIC NVARCHAR OF OFF OFFSET ON ONLY OPEN
+  OPTION OR ORDER OUT OUTER OUTPUT OVER PARTITION PERCENT PIVOT PRECEDING PRECISION PRIMARY PRINT PRIOR
+  PRIVILEGES PROC PROCEDURE PUBLIC RANGE READ READ_COMMITTED_SNAPSHOT REAL RECURSIVE REFERENCES RENAME
+  REPEATABLE REPLACE RESTRICT RETURN RETURNS REVOKE RIGHT ROLE ROLLBACK ROLLUP ROW ROWS ROWCOUNT ROW_NUMBER
+  SAVE SAVEPOINT SCHEMA SCHEMABINDING SELECT SERIAL SERIALIZABLE SESSION_USER SET SETS SMALLDATETIME SMALLINT
+  SNAPSHOT SOME START SYSNAME SYSTEM_USER TABLE TEMP TEMPORARY TEXT THEN THROW TIES TIME TIMESTAMP TINYINT
+  TO TOP TRAN TRANSACTION TRIGGER TRIM TRUNCATE TRY TRY_CAST TRY_CONVERT UNION UNIQUE UNIQUEIDENTIFIER
+  UNBOUNDED UNCOMMITTED UNPIVOT UPDATE USE USER USING VALUE VALUES VARBINARY VARCHAR VIEW WHEN WHERE WHILE
+  WINDOW WITH WITHIN WORK WRITE XML TRUE FALSE FILTER LATERAL APPLY OVERLAPS MATERIALIZED MEMBER OBJECT RETURNING
+  PARTIAL SIMPLE STRICT RAISE NOTICE EXCEPTION CHECKPOINT CORRESPONDING OPTIMIZE MAXRECURSION
+  FAST_FORWARD FORWARD_ONLY SCROLL STATIC DYNAMIC KEYSET READ_ONLY OPTIMISTIC SCROLL_LOCKS CONVERT
+  RECONFIGURE TABLESAMPLE WAITFOR NULLIF CUBE COALESCE EXTRACT SUBSTRING POSITION
+`.trim().split(/\s+/));
+const sqlFunctions = new Set(`
+  ABS AVG CEILING CHARINDEX CONCAT COUNT COUNT_BIG CUME_DIST DATEADD DATEDIFF DENSE_RANK FLOOR FORMAT
+  FIRST_VALUE GETDATE LAG LAST_VALUE LEAD LEN LENGTH LOWER LTRIM MAX MIN NEWID NTILE PERCENT_RANK RAND
+  RANK ROUND RTRIM STRING_AGG SUM UPPER YEAR MONTH DAY
+`.trim().split(/\s+/));
+
+// Quoted strings, quoted names, comments and parameters are consumed before keyword matching.
+const sqlTokens = /--[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)|(\$(?:[a-z_]\w*)?\$)[\s\S]*?\1|(?:[neu]|u&)?'(?:''|\\.|[^'])*(?:'|$)|"(?:""|[^"])*(?:"|$)|\[(?:\]\]|[^\]])*(?:\]|$)|(?:@@?|##?|:)\w+|\$\d+|[\p{L}_][\p{L}\p{N}_$]*/giu;
+
+function highlightSqlCode(element, source = element.textContent) {
+  const fragment = document.createDocumentFragment();
+  let end = 0;
+  for (const token of source.matchAll(sqlTokens)) {
+    const value = token[0];
+    const word = value.toUpperCase();
+    const next = token.index + value.length;
+    const qualified = source[token.index - 1] === "." || source[next] === ".";
+    if (qualified || !(sqlKeywords.has(word) || sqlFunctions.has(word) && /^\s*\(/.test(source.slice(next)))) continue;
+    if (token.index > end) fragment.append(source.slice(end, token.index));
+    const span = document.createElement("span");
+    span.className = "sql-keyword";
+    span.textContent = value;
+    fragment.append(span);
+    end = next;
+  }
+  fragment.append(source.slice(end));
+  element.replaceChildren(fragment);
+}
+
+function highlightSlideSql(root) {
+  for (const element of root.querySelectorAll("pre.ra-code, pre.lecture-demo__printed-query, code, [data-sql]")) {
+    if (element.matches("[data-sql]")) {
+      highlightSqlCode(element);
+    } else if (!element.closest("[data-non-sql]") && !element.querySelector("code, [data-sql]")) {
+      highlightSqlCode(element);
+    }
+  }
+}
+
+function highlightSqlEditor(editor) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "sql-editor";
+  const mirror = document.createElement("div");
+  mirror.className = "sql-editor__mirror";
+  mirror.setAttribute("aria-hidden", "true");
+  editor.before(wrapper);
+  wrapper.append(mirror, editor);
+
+  function syncScroll() {
+    mirror.scrollTop = editor.scrollTop;
+    mirror.scrollLeft = editor.scrollLeft;
+  }
+  function refresh() {
+    // Preserve the last empty line so both surfaces scroll the same distance.
+    highlightSqlCode(mirror, editor.value + "\n");
+    syncScroll();
+  }
+  editor.addEventListener("input", refresh);
+  editor.addEventListener("scroll", syncScroll, { passive: true });
+  editor.form?.addEventListener("reset", () => requestAnimationFrame(refresh));
+  refresh();
+}
+
 const embedded = document.getElementById("slide-data");
 const slideEntries = embedded ? JSON.parse(embedded.textContent) : [];
 for (const template of document.querySelectorAll("template[data-slide]")) {
@@ -97,6 +183,10 @@ function makeSlide(slide, reading = false) {
   element.className = "native-slide";
   element.lang = slide.template.lang || document.documentElement.lang;
   element.append(slide.template.content.cloneNode(true));
+  highlightSlideSql(element);
+  if (!reading) {
+    for (const editor of element.querySelectorAll('textarea[name="sql"]')) highlightSqlEditor(editor);
+  }
   if (!reading && slide.revealSteps) {
     const controls = element.querySelector("[data-reveal-controls]");
     if (controls) {
@@ -268,7 +358,7 @@ function buildPrintDeck() {
         const query = document.createElement("pre");
         query.className = "lecture-demo__printed-query";
         const code = document.createElement("code");
-        code.textContent = editor.defaultValue;
+        highlightSqlCode(code, editor.defaultValue);
         query.append(code);
         editor.closest("label").after(query);
       }
