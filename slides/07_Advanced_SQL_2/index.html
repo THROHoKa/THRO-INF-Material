@@ -139,7 +139,7 @@ WHERE o.value BETWEEN a.value * 0.9 AND a.value * 1.1;</code></pre>
 <div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Bus · the first two connections</caption><thead><tr><th scope="col">Departure</th><th scope="col">Destination</th><th scope="col">Line</th><th scope="col">Dep.</th><th scope="col">Arr.</th><th scope="col">Days</th></tr></thead><tbody><tr><td>Stadtmitte</td><td>Max-Bram-Pl./FiWaG</td><td>10</td><td>08:00</td><td>08:04</td><td>Mo–Fr</td></tr><tr><td>Stadtmitte</td><td>Ignaz Günther Gymnasium</td><td>1</td><td>08:00</td><td>08:05</td><td>Mo–Fr</td></tr></tbody></table></div>
 <aside class="ra-note">Which stops can we reach from Stadtmitte if we keep following connections? Here, reachability ignores transfer timing.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Unroll the route · one leg" data-group="Recursion" data-source-slide="10">
+<template data-slide lang="en" data-title="Unroll the route · one leg" data-group="Recursion" data-source-slide="10" data-print-group="unroll-route">
 <article class="slide-content ra-slide lecture-slide as2-slide"><h2>Unroll the route · one leg</h2><div class="ra-stack"><p>The first connection can go to either of the stops directly linked to Stadtmitte.</p>
 <pre class="ra-code"><code>WITH One_leg AS (
   SELECT departure, destination
@@ -148,7 +148,7 @@ WHERE o.value BETWEEN a.value * 0.9 AND a.value * 1.1;</code></pre>
 SELECT * FROM One_leg;</code></pre>
 <div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Direct destinations</caption><thead><tr><th scope="col">Destination</th></tr></thead><tbody><tr><td>Max-Bram-Pl./FiWaG</td></tr><tr><td>Ignaz Günther Gymnasium</td></tr></tbody></table></div></div></article>
 </template>
-<template data-slide lang="en" data-title="Unroll the route · two legs" data-group="Recursion" data-source-slide="11">
+<template data-slide lang="en" data-title="Unroll the route · two legs" data-group="Recursion" data-source-slide="11" data-print-group="unroll-route">
 <article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Unroll the route · two legs</h2><div class="ra-stack"><pre class="ra-code"><code>WITH One_leg AS (
   SELECT departure, destination
   FROM Bus WHERE departure = &#x27;Stadtmitte&#x27;
@@ -162,7 +162,7 @@ UNION
 SELECT * FROM Two_legs;</code></pre>
 <aside class="ra-note">Join the destination of the first leg to the departure of the second, then collect both sets of destinations.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Unroll the route · three legs" data-group="Recursion" data-source-slide="12">
+<template data-slide lang="en" data-title="Unroll the route · three legs" data-group="Recursion" data-source-slide="12" data-print-group="unroll-route">
 <article class="slide-content ra-slide lecture-slide as2-slide lecture-compact"><h2>Unroll the route · three legs</h2><div class="ra-stack"><pre class="ra-code"><code>WITH One_leg AS (
   SELECT departure, destination
   FROM Bus WHERE departure = &#x27;Stadtmitte&#x27;

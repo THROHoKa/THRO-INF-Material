@@ -13,6 +13,7 @@ for (const template of document.querySelectorAll("template[data-slide]")) {
     text: [...content.querySelectorAll("h2, h3, p, li, th, td, dt, dd, pre, .slide-callout")]
       .map((element) => element.textContent.trim()).join("\n"),
     group: template.dataset.group || previous?.group,
+    printGroup: template.dataset.printGroup,
     skipInPresentation: template.hasAttribute("data-source-hidden"),
     revealSteps: Math.max(0, ...[...content.querySelectorAll("[data-reveal-step]")]
       .map((element) => Number(element.dataset.revealStep))),
@@ -230,6 +231,9 @@ function buildReader() {
   cards = slides.map((slide, index) => {
     const card = document.createElement("article");
     card.className = "script-slide";
+    if (slide.printGroup && slide.printGroup === slides[index + 1]?.printGroup) {
+      card.dataset.printIntermediate = "";
+    }
     const heading = document.createElement(slide.template ? "div" : "h2");
     heading.className = "script-title";
     heading.lang = slide.template?.lang || "en";
@@ -238,6 +242,16 @@ function buildReader() {
     heading.append(order, indexedTitle(slide));
     card.append(heading, makeSlide(slide, true));
     if (slide.template) {
+      for (const editor of card.querySelectorAll(".sql-demo textarea")) {
+        const panel = editor.closest("form");
+        if (panel.querySelector(".lecture-demo__printed-query")) continue;
+        const query = document.createElement("pre");
+        query.className = "lecture-demo__printed-query";
+        const code = document.createElement("code");
+        code.textContent = editor.defaultValue;
+        query.append(code);
+        editor.closest("label").after(query);
+      }
       fragment.append(card);
       return card;
     }

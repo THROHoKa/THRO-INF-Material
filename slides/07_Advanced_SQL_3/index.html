@@ -308,20 +308,20 @@ END;</code></pre>
 <div class="ra-route"><span>DECLARE</span> <b aria-hidden="true">→</b> <span>OPEN</span> <b aria-hidden="true">→</b> <span>FETCH</span> <b aria-hidden="true">→</b> <span>CLOSE</span> <b aria-hidden="true">→</b> <span>DEALLOCATE</span></div>
 <aside class="ra-note">Use a set-based query when the operation can be expressed over the whole result.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Cursor walkthrough · declare it" data-group="Cursors" data-source-slide="22">
+<template data-slide lang="en" data-title="Cursor walkthrough · declare it" data-group="Cursors" data-source-slide="22" data-print-group="cursor-walkthrough">
 <article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · declare it</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
   SELECT product_name, list_price
   FROM dbo.products ORDER BY list_price, product_id;</code></pre>
 <aside class="ra-note">The cursor name does not begin with @. Its SELECT specifies the result and an explicit, stable order.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Cursor walkthrough · open it" data-group="Cursors" data-source-slide="23">
+<template data-slide lang="en" data-title="Cursor walkthrough · open it" data-group="Cursors" data-source-slide="23" data-print-group="cursor-walkthrough">
 <article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · open it</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
   SELECT product_name, list_price
   FROM dbo.products ORDER BY list_price, product_id;
 OPEN product_cursor;</code></pre>
 <aside class="ra-note">OPEN makes the cursor ready for fetching.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Cursor walkthrough · fetch the first row" data-group="Cursors" data-source-slide="24">
+<template data-slide lang="en" data-title="Cursor walkthrough · fetch the first row" data-group="Cursors" data-source-slide="24" data-print-group="cursor-walkthrough">
 <article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · fetch the first row</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
   SELECT product_name, list_price
   FROM dbo.products ORDER BY list_price, product_id;
@@ -330,7 +330,7 @@ DECLARE @name varchar(255), @price decimal(10,2);
 FETCH NEXT FROM product_cursor INTO @name, @price;</code></pre>
 <aside class="ra-note">FETCH NEXT copies the values into local variables in the same order as the SELECT columns.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Cursor walkthrough · process every row" data-group="Cursors" data-source-slide="25">
+<template data-slide lang="en" data-title="Cursor walkthrough · process every row" data-group="Cursors" data-source-slide="25" data-print-group="cursor-walkthrough">
 <article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Cursor walkthrough · process every row</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
   SELECT product_name, list_price
   FROM dbo.products ORDER BY list_price, product_id;
@@ -344,7 +344,7 @@ BEGIN
 END;</code></pre>
 <aside class="ra-note">@@FETCH_STATUS = 0 means the most recent fetch succeeded. Fetch again before revisiting the condition.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Cursor walkthrough · release the resources" data-group="Cursors" data-source-slide="26">
+<template data-slide lang="en" data-title="Cursor walkthrough · release the resources" data-group="Cursors" data-source-slide="26" data-print-group="cursor-walkthrough">
 <article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Cursor walkthrough · release the resources</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
   SELECT product_name, list_price
   FROM dbo.products ORDER BY list_price, product_id;

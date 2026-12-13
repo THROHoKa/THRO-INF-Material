@@ -157,35 +157,35 @@ commit</code></pre></section></div>
 <section class="ra-card"><h3>T₁ → T₂ → T₁</h3><p>If T₂ also writes B before T₁ reads B, the added edge forms a cycle.</p></section></div>
 <aside class="ra-note">An acyclic precedence graph proves conflict serialisability. An edge indicates a conflict ordering, even when the graph is acyclic.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Lost update · step 1" data-group="Concurrency anomalies" data-source-slide="17">
+<template data-slide lang="en" data-title="Lost update · step 1" data-group="Concurrency anomalies" data-source-slide="17" data-print-group="lost-update">
 <article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 1</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr class="ra-row-mark"><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr></tbody></table></div>
 <aside class="ra-note">T₁ reads A into its local variable x. A stays at 10.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Lost update · step 2" data-group="Concurrency anomalies" data-source-slide="18">
+<template data-slide lang="en" data-title="Lost update · step 2" data-group="Concurrency anomalies" data-source-slide="18" data-print-group="lost-update">
 <article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 2</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr class="ra-row-mark"><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr></tbody></table></div>
 <aside class="ra-note">T₂ independently reads 10 into y.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Lost update · step 3" data-group="Concurrency anomalies" data-source-slide="19">
+<template data-slide lang="en" data-title="Lost update · step 3" data-group="Concurrency anomalies" data-source-slide="19" data-print-group="lost-update">
 <article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 3</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr class="ra-row-mark"><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr></tbody></table></div>
 <aside class="ra-note">T₁ computes 11 in x. The stored value of A has not changed yet.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Lost update · step 4" data-group="Concurrency anomalies" data-source-slide="20">
+<template data-slide lang="en" data-title="Lost update · step 4" data-group="Concurrency anomalies" data-source-slide="20" data-print-group="lost-update">
 <article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 4</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr class="ra-row-mark"><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr></tbody></table></div>
 <aside class="ra-note">T₂ also computes 11. Both calculations started from 10.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Lost update · step 5" data-group="Concurrency anomalies" data-source-slide="21">
+<template data-slide lang="en" data-title="Lost update · step 5" data-group="Concurrency anomalies" data-source-slide="21" data-print-group="lost-update">
 <article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 5</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr><tr class="ra-row-mark"><td>5</td><td>write(x, A)</td><td>—</td><td>11</td></tr></tbody></table></div>
 <aside class="ra-note">T₁ saves x to A. The earlier read by T₂ precedes this write, adding T₂ → T₁.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Lost update · step 6" data-group="Concurrency anomalies" data-source-slide="22">
+<template data-slide lang="en" data-title="Lost update · step 6" data-group="Concurrency anomalies" data-source-slide="22" data-print-group="lost-update">
 <article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 6</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr><tr class="ra-row-mark"><td>5</td><td>write(x, A)</td><td>—</td><td>11</td></tr></tbody></table></div>
 <aside class="ra-note">Before T₂ writes, its local value is already stale. T₁’s earlier read will precede T₂’s write.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Lost update · step 7" data-group="Concurrency anomalies" data-source-slide="23">
+<template data-slide lang="en" data-title="Lost update · step 7" data-group="Concurrency anomalies" data-source-slide="23" data-print-group="lost-update">
 <article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 7</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr><tr><td>5</td><td>write(x, A)</td><td>—</td><td>11</td></tr><tr class="ra-row-mark"><td>6</td><td>—</td><td>write(y, A)</td><td>11</td></tr></tbody></table></div>
 <aside class="ra-note">T₂ saves y. A stays 11 although two serial increments give 12.</aside></div></article>
 </template>
-<template data-slide lang="en" data-title="Lost update · step 8" data-group="Concurrency anomalies" data-source-slide="24">
+<template data-slide lang="en" data-title="Lost update · step 8" data-group="Concurrency anomalies" data-source-slide="24" data-print-group="lost-update">
 <article class="slide-content ra-slide lecture-slide tm-slide"><h2>Lost update · step 8</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Two increments of A</caption><thead><tr><th scope="col">Step</th><th scope="col">T₁</th><th scope="col">T₂</th><th scope="col">Stored A</th></tr></thead><tbody><tr><td>1</td><td>read(A, x) → 10</td><td>—</td><td>10</td></tr><tr><td>2</td><td>—</td><td>read(A, y) → 10</td><td>10</td></tr><tr><td>3</td><td>x := x + 1</td><td>—</td><td>10</td></tr><tr><td>4</td><td>—</td><td>y := y + 1</td><td>10</td></tr><tr><td>5</td><td>write(x, A)</td><td>—</td><td>11</td></tr><tr class="ra-row-mark"><td>6</td><td>—</td><td>write(y, A)</td><td>11</td></tr></tbody></table></div>
 <aside class="ra-note">T₂ reads before T₁ writes, and T₁ reads before T₂ writes. The two edges form a cycle.</aside></div></article>
 </template>
