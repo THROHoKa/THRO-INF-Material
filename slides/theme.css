@@ -839,3 +839,364 @@ h1 { margin: 0; font-size: 1.13rem; font-weight: 700; line-height: 1.2; }
 .intro-engine .ra-card { padding: .85cqw 1cqw; }
 .intro-engine .ra-card h3 { font-size: 2.35cqw; }
 .intro-engine .intro-app-query { font-size: 1.62cqw; }
+
+/* SQL introduction · compact code and source illustrations */
+.native-slide .ch03-slide { --ra-text: 2.12cqw; }
+.ch03-slide h2 { font-size: 4.45cqw; }
+.ch03-slide .ra-stack { gap: 1.25cqw; }
+.ch03-slide .ra-code {
+  font-size: 1.64cqw;
+  line-height: 1.37;
+  tab-size: 2;
+  overflow-wrap: anywhere;
+}
+.ch03-slide .ra-card { padding: 1.15cqw 1.4cqw; }
+.ch03-slide figure.ch03-ranking { width: 72%; margin-inline: auto; }
+.ch03-ranking img { display: block; width: 100%; max-height: 29cqw; object-fit: contain; }
+.ch03-ranking figcaption { margin-top: .55cqw; font-size: 1.65cqw; color: var(--muted); }
+.ch03-slide table.ra-table { white-space: normal; }
+.ch03-slide table.ra-table th:first-child { white-space: nowrap; }
+.ch03-slide .ra-equation { font-size: 2.7cqw; }
+.native-slide .ch03-demo .sql-demo__lead { font-size: 2.2cqw; margin-bottom: 1.55cqw; }
+.ch03-demo .sql-demo__label textarea { font-size: 1.4cqw; }
+.ch03-demo .sql-demo__tip { margin-top: 1cqw; }
+.ch03-demo .ch03-original {
+  color: var(--muted);
+  font-size: 1.65cqw;
+  margin: .85cqw 0 0;
+  white-space: normal;
+}
+@media (max-width: 650px) {
+  .script-slide .ch03-demo :is(.sql-demo__label textarea, .ch03-original) { font-size: .88rem; }
+}
+
+/* Relational database design */
+.native-slide .rd-slide.rd-dense {
+  --ra-text: 2.03cqw;
+}
+.rd-slide .rd-equations {
+  display: grid;
+  gap: .38cqw;
+  align-content: start;
+}
+.rd-slide .rd-equations math,
+.rd-slide .ra-table math {
+  font-family: "Cambria Math", "STIX Two Math", math;
+}
+.rd-slide .rd-device img {
+  display: block;
+  width: 100%;
+  max-height: 34cqw;
+  object-fit: contain;
+  align-self: start;
+  background: var(--shell);
+}
+.rd-slide.rd-dense .ra-stack {
+  gap: 1cqw;
+}
+.rd-slide.rd-dense .ra-table :is(th, td) {
+  padding-block: .22cqw;
+}
+.native-slide .rd-slide.rd-dense {
+  padding-top: 4cqw;
+}
+.rd-slide.rd-dense h2 {
+  margin-bottom: 1.6cqw;
+}
+.rd-slide .ra-layout--decomposition {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr) minmax(0, 1fr);
+}
+.rd-slide .ra-layout--decomposition .ra-table :is(th, td) {
+  padding-inline: .5cqw;
+}
+
+/* Database design process */
+.dd-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .39fr) minmax(0, 1fr);
+  gap: 2cqw;
+}
+.slide-content.dd-slide ol.dd-phases {
+  display: grid;
+  align-content: start;
+  gap: .55cqw;
+  padding: 0;
+  list-style: none;
+  font-size: 1.75cqw;
+}
+.dd-slide .dd-phases li {
+  display: grid;
+  grid-template-columns: 2.6cqw minmax(0, 1fr);
+  align-items: baseline;
+  padding: .65cqw .8cqw;
+  margin: 0;
+  border-inline-start: .25cqw solid var(--line);
+  background: var(--shell);
+}
+.dd-slide .dd-phases li[aria-current="step"] {
+  border-inline-start-color: var(--accent);
+  background: var(--accent-soft);
+}
+.dd-phases li span {
+  color: var(--accent-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Conceptual database design */
+.cd-slide .cd-diagram {
+  display: grid;
+  justify-items: center;
+}
+.cd-diagram svg {
+  display: block;
+  width: 100%;
+  max-height: 36.5cqw;
+  overflow: visible;
+}
+.cd-diagram svg path,
+.cd-diagram svg rect,
+.cd-diagram svg ellipse,
+.cd-diagram svg circle {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  fill: none;
+}
+.cd-diagram .cd-node :is(path, rect, ellipse),
+.cd-diagram .cd-open {
+  fill: var(--paper);
+}
+.cd-diagram :is(.cd-node--entity, .cd-node--weak) rect,
+.cd-diagram .cd-node--isa path {
+  fill: var(--shell);
+}
+.cd-diagram :is(.cd-node--relation, .cd-node--support) path {
+  fill: var(--accent-soft);
+  stroke: var(--accent-dark);
+}
+.cd-diagram .cd-node .cd-inner {
+  fill: none;
+}
+.cd-diagram .cd-node--computed ellipse {
+  stroke-dasharray: 6 4;
+}
+.cd-diagram svg text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  fill: var(--ink);
+  font-size: 19px;
+  font-weight: 580;
+}
+.cd-diagram .cd-node--key text {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.cd-diagram .cd-edge-label {
+  font-size: 18px;
+  fill: var(--accent-dark);
+  font-weight: 700;
+}
+.cd-slide .cd-quote {
+  display: flex;
+  align-items: baseline;
+  gap: 1.4cqw;
+  margin: 0;
+  border-inline-start: .4cqw solid var(--accent);
+  padding: .8cqw 1.2cqw;
+  background: var(--accent-soft);
+}
+.cd-slide .cd-quote cite {
+  color: var(--accent-dark);
+  font-size: var(--ra-small);
+  font-style: normal;
+  white-space: nowrap;
+}
+.cd-photo img {
+  display: block;
+  width: 100%;
+  height: 23cqw;
+  object-fit: contain;
+  background: var(--shell);
+}
+.cd-photo figcaption {
+  font-size: var(--ra-small);
+}
+.cd-notations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 1.5cqw;
+}
+.cd-notations img {
+  display: block;
+  max-width: 100%;
+  max-height: 34cqw;
+}
+.cd-schema {
+  min-width: 0;
+  padding: 1.25cqw;
+  border-top: .3cqw solid var(--accent);
+  background: var(--shell);
+}
+.cd-slide .cd-schema ul {
+  padding: 0;
+  list-style: none;
+}
+.cd-schema li {
+  font-size: var(--ra-small);
+}
+.native-slide .cd-slide.cd-compact {
+  --ra-text: 2.03cqw;
+  padding-top: 4cqw;
+}
+.cd-slide.cd-compact h2 { margin-bottom: 1.6cqw; }
+.cd-slide.cd-compact .ra-stack { gap: 1cqw; }
+.cd-compact .cd-diagram svg { max-height: 28cqw; }
+.cd-slide .ra-code {
+  font-size: 1.56cqw;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  align-self: start;
+}
+.cd-compact .ra-code {
+  padding: .8cqw 1.1cqw;
+}
+.cd-slide table.ra-table {
+  font-size: 1.67cqw;
+}
+
+/* Advanced SQL and subsequent lecture examples */
+.native-slide .lecture-slide.lecture-compact {
+  --ra-text: 2.03cqw;
+  padding-top: 4cqw;
+}
+.lecture-compact h2 { margin-bottom: 1.6cqw; }
+.lecture-slide.lecture-compact .ra-stack { gap: 1cqw; }
+.lecture-slide .ra-code {
+  font-size: 1.63cqw;
+  overflow-wrap: anywhere;
+}
+.lecture-demo .sql-demo__lead {
+  font-size: 2.2cqw;
+  margin-bottom: 1.55cqw;
+}
+.lecture-demo .sql-demo__label textarea { font-size: 1.4cqw; }
+.lecture-demo .sql-demo__tip { margin-top: 1cqw; }
+.as1-slide .as1-schema {
+  display: grid;
+  justify-items: center;
+  gap: .6cqw;
+}
+.as1-schema img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 41cqw;
+  object-fit: contain;
+}
+.as1-schema figcaption { font-size: 1.6cqw; }
+.as1-slide .ra-layout--detail { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); }
+.as1-slide.lecture-compact .ra-table th,
+.as1-slide.lecture-compact .ra-table td { padding-inline: .5cqw; }
+@media (max-width: 600px) {
+  .script-slide .lecture-demo .sql-demo__label textarea { font-size: .88rem; }
+}
+
+/* Advanced SQL · recursion and division */
+.as2-slide .as2-map {
+  display: grid;
+  justify-items: center;
+  gap: .55cqw;
+}
+.as2-map img {
+  display: block;
+  max-width: 100%;
+  max-height: 41cqw;
+  object-fit: contain;
+}
+.as2-slide figcaption { font-size: 1.65cqw; }
+.as2-films {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5cqw;
+}
+.as2-films img {
+  display: block;
+  width: 100%;
+  height: 15cqw;
+  object-fit: contain;
+  background: var(--shell);
+}
+.as2-films figcaption { margin-top: .5cqw; }
+.as2-slide .ra-table th,
+.as2-slide .ra-table td { white-space: normal; }
+.lecture-demo__printed-query { display: none; }
+@media print {
+  .lecture-demo:has(.lecture-demo__printed-query) :is(textarea, .sql-demo__actions) { display: none; }
+  .lecture-demo:has(.lecture-demo__printed-query) .lecture-demo__printed-query {
+    display: block;
+    margin: .55cqw 0 0;
+    font: 1.4cqw/1.35 var(--mono-font);
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+}
+
+/* Transaction management */
+.tm-chart svg {
+  display: block;
+  width: 100%;
+  max-height: 23cqw;
+}
+.tm-chart svg path {
+  stroke: var(--muted);
+  fill: none;
+  stroke-width: 1.6;
+}
+.tm-chart svg polyline {
+  stroke: var(--accent-dark);
+  fill: none;
+  stroke-width: 4;
+}
+.tm-chart svg text { fill: var(--ink); font-size: 15px; }
+.tm-chart figcaption {
+  font-size: var(--ra-small);
+  text-align: center;
+}
+.tm-slide table.ra-table :is(th,td) {
+  white-space: normal;
+}
+.tm-chart .tm-wait-nodes circle {
+  fill: var(--shell);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.tm-chart .tm-wait-nodes text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-size: 19px;
+  font-weight: 720;
+}
+.tm-chart marker path { fill: var(--ink); stroke: none; }
+.tm-chart .tm-wait-edges path { stroke: var(--ink); stroke-width: 2; }
+.tm-chart .tm-wait-edges .tm-new-edge { stroke: var(--accent-dark); stroke-dasharray: 6 4; }
+.tm-chart .tm-new-label { fill: var(--accent-dark); font-weight: 700; }
+
+/* Application programming and JPA */
+.ap-books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5cqw;
+}
+.ap-books img {
+  display: block;
+  width: 100%;
+  height: 23cqw;
+  object-fit: contain;
+  background: var(--shell);
+}
+.ap-books figcaption { margin-top: .65cqw; }
+.ap-slide table.ra-table :is(th,td) { white-space: normal; }
+.ap-slide .ra-code {
+  tab-size: 4;
+  overflow-wrap: normal;
+}

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced SQL · Part 3 · Databases</title>
+<link rel="stylesheet" href="../theme.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2v15"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></symbol>
+  <symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="identity">
+      <button type="button" class="button icon-button index-toggle" id="index-toggle" aria-label="Folienübersicht" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#list"/></svg></button>
+      <span class="mark" aria-hidden="true"></span>
+      <div><div class="course">Databases</div><h1>Advanced SQL · Part 3</h1></div>
+    </div>
+    <div class="top-actions">
+      <div class="modes" role="group" aria-label="Ansicht">
+        <button type="button" class="mode" id="present-mode" aria-pressed="true"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#screen"/></svg><span>Vortrag</span></button>
+        <button type="button" class="mode" id="read-mode" aria-pressed="false"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#pages"/></svg><span>Skript</span></button>
+      </div>
+      <button type="button" class="button icon-button" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-labelledby="index-title">
+      <div class="index-head">
+        <h2 id="index-title">Folienübersicht</h2>
+        <label class="sr-only" for="search">Folien durchsuchen</label>
+        <input id="search" class="search" type="search" placeholder="Folien durchsuchen …" autocomplete="off">
+      </div>
+      <nav class="index" id="index" aria-label="Folien"></nav>
+      <p class="empty" id="empty" role="status" hidden>Keine passenden Folien.</p>
+    </aside>
+    <button class="shade" type="button" id="shade" aria-label="Folienübersicht schließen"></button>
+    <main class="main">
+      <div class="player" id="player">
+        <div class="viewport" id="viewport"><div class="frame" id="frame" role="region" aria-label="Aktuelle Folie"></div></div>
+        <footer class="controls">
+          <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+          <div id="caption" class="caption" lang="en" aria-hidden="true"></div>
+          <div class="arrows">
+            <button type="button" class="button icon-button" id="previous" title="Zurück (←)" aria-label="Vorherige Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#left"/></svg></button>
+            <span class="counter" id="counter" aria-hidden="true"></span>
+            <button type="button" class="button icon-button next" id="next" title="Weiter (→)" aria-label="Nächste Folie"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#right"/></svg></button>
+            <button type="button" class="button icon-button exit-fullscreen" id="exit-fullscreen" title="Vollbild beenden (Esc)" aria-label="Vollbild beenden"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#collapse"/></svg></button>
+          </div>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </div>
+      <section id="reader" class="reader" aria-label="Folienskript" hidden>
+        <div class="reader-inner" id="reader-inner">
+          <div class="reader-actions"><button type="button" class="button" id="print">Skript drucken</button></div>
+        </div>
+      </section>
+      <noscript><p>Aktiviere JavaScript, um die Folien zu öffnen.</p></noscript>
+    </main>
+  </div>
+</div>
+<template data-slide lang="en" data-title="Advanced SQL · Part 3" data-group="Stored routines" data-source-slide="1">
+<div class="slide-cover">
+<div class="slide-cover__brand"><img src="../assets/th-rosenheim.svg" width="152" height="48" alt="Technische Hochschule Rosenheim" lang="de"></div>
+<div class="slide-cover__panel"><p class="slide-cover__course">Databases · Chapter 7</p><h2>Advanced SQL · Part 3</h2><p class="slide-cover__author">Procedural SQL, cursors and triggers<br>Prof. Dr. Kai Höfig</p></div>
+</div>
+</template>
+<template data-slide lang="en" data-title="Why use stored routines?" data-group="Stored routines" data-source-slide="2">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Why use stored routines?</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Client and server</h3><p>An application that sends each step separately incurs round trips and must coordinate intermediate results.</p></section>
+<section class="ra-card"><h3>Stored routines</h3><p>Group related work and execute it inside the DBMS. Apps can call procedures and queries can use suitable functions.</p></section></div>
+<aside class="ra-note">Stored routines can make an operation reusable, reduce round trips and give the DBMS control over its permissions and execution.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="SQL/PSM and procedural dialects" data-group="Stored routines" data-source-slide="3">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>SQL/PSM and procedural dialects</h2><div class="ra-stack"><p>SQL/Persistent Stored Modules defines procedural extensions such as routines, conditionals and loops. Implementations and portability vary.</p>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Procedural dialects</caption><thead><tr><th scope="col">DBMS</th><th scope="col">Common procedural language</th></tr></thead><tbody><tr><td>Oracle</td><td>PL/SQL</td></tr><tr><td>IBM Db2</td><td>SQL PL</td></tr><tr><td>Informix</td><td>SPL</td></tr><tr><td>SQL Server</td><td>Transact-SQL</td></tr><tr><td>MySQL</td><td>Stored routine syntax</td></tr><tr><td>PostgreSQL</td><td>PL/pgSQL and other languages</td></tr></tbody></table></div>
+<aside class="ra-note">Procedural facilities can include stored functions and procedures, control flow and support for external languages. This part uses Transact-SQL.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Reuse a calculation in a stored function" data-group="Stored routines" data-source-slide="4">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Reuse a calculation in a stored function</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getAge(@product_id int)
+RETURNS int
+AS
+BEGIN
+  DECLARE @age int;
+  SELECT @age = YEAR(CURRENT_TIMESTAMP) - model_year
+  FROM dbo.products WHERE product_id = @product_id;
+  RETURN @age;
+END;</code></pre>
+<pre class="ra-code"><code>SELECT product_name, dbo.getAge(product_id) AS model_age
+FROM dbo.products;</code></pre>
+<aside class="ra-note">Model age here is the difference between calendar years.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Variables" data-group="Stored routines" data-source-slide="5">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Variables</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Declare</h3><p>A local T-SQL variable starts with @ and has a type.</p>
+<pre class="ra-code"><code>DECLARE @i int = 0;</code></pre></section>
+<section class="ra-card"><h3>Assign</h3><p>SET replaces the value with an expression of a compatible type.</p>
+<pre class="ra-code"><code>SET @i = 10;</code></pre></section></div>
+<aside class="ra-note">A variable can hold NULL. An uninitialized local variable starts with NULL.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Assign and print variables" data-group="Stored routines" data-source-slide="6">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Assign and print variables</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE @number_of_products int, @avg_price decimal(8,2);
+SELECT @number_of_products = COUNT(*), @avg_price = AVG(list_price)
+FROM dbo.products;
+
+SET @avg_price = (SELECT AVG(list_price) FROM dbo.products);
+PRINT CONCAT(&#x27;Average price is &#x27;, @avg_price);</code></pre>
+<aside class="ra-note">Use a scalar result for a single-value assignment. An unqualified multirow SELECT assignment can leave a value that depends on the row processing order.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Control flow: IF and CASE" data-group="Stored routines" data-source-slide="7">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Control flow: IF and CASE</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>IF controls statement execution</h3><pre class="ra-code"><code>IF @price &lt; 10
+BEGIN
+  SET @category = &#x27;A&#x27;;
+END
+ELSE
+BEGIN
+  SET @category = &#x27;B&#x27;;
+END;</code></pre></section>
+<section class="ra-card"><h3>CASE returns a value</h3><pre class="ra-code"><code>SET @category = CASE
+  WHEN @price &lt; 10 THEN &#x27;A&#x27;
+  ELSE &#x27;B&#x27;
+END;</code></pre></section></div>
+<aside class="ra-note">BEGIN and END group multiple statements. CASE can also appear in a SELECT expression.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="The same classification with IF and CASE" data-group="Stored routines" data-source-slide="8">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>The same classification with IF and CASE</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>IF / ELSE IF / ELSE</h3><pre class="ra-code"><code>IF @price &lt; 10
+  SET @price_category = &#x27;A&#x27;;
+ELSE IF @price &lt; 100
+  SET @price_category = &#x27;B&#x27;;
+ELSE
+  SET @price_category = &#x27;C&#x27;;</code></pre></section>
+<section class="ra-card"><h3>CASE expression</h3><pre class="ra-code"><code>SET @price_category = CASE
+  WHEN @price &lt; 10 THEN &#x27;A&#x27;
+  WHEN @price &lt; 100 THEN &#x27;B&#x27;
+  ELSE &#x27;C&#x27;
+END;</code></pre></section></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Example classifications</caption><thead><tr><th scope="col">Price</th><th scope="col">Category</th></tr></thead><tbody><tr><td>9.99</td><td>A</td></tr><tr><td>10.00</td><td>B</td></tr><tr><td>100.00</td><td>C</td></tr></tbody></table></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Loops with WHILE" data-group="Stored routines" data-source-slide="9">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Loops with WHILE</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE @i int = 0;
+WHILE @i &lt; 10
+BEGIN
+  SET @i = @i + 1;
+  IF @i = 3 CONTINUE;
+  IF @i = 7 BREAK;
+  PRINT @i;
+END;</code></pre>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>CONTINUE</h3><p>Skip the remaining statements in this iteration and re-evaluate the condition.</p></section>
+<section class="ra-card"><h3>BREAK</h3><p>Exit the innermost WHILE loop.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Functions" data-group="Stored routines" data-source-slide="10">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Functions</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.function_name(@parameter int)
+RETURNS int
+AS
+BEGIN
+  -- Compute the result.
+  RETURN @parameter;
+END;</code></pre>
+<aside class="ra-note">A scalar function returns one value. A table-valued function returns a table. SQL Server restricts side effects from user-defined functions.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Operations disallowed in SQL Server functions" data-group="Stored routines" data-source-slide="11">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Operations disallowed in SQL Server functions</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Changing persistent table data · invalid</h3><pre class="ra-code"><code>CREATE FUNCTION dbo.not_allowed(@id int)
+RETURNS int AS
+BEGIN
+  UPDATE dbo.products SET list_price = 100
+  WHERE product_id = @id;
+  RETURN 1;
+END;</code></pre></section>
+<section class="ra-card"><h3>Using RAND in a UDF · invalid</h3><pre class="ra-code"><code>CREATE FUNCTION dbo.get_random_customer()
+RETURNS int AS
+BEGIN
+  DECLARE @n int = RAND() *
+    (SELECT COUNT(*) FROM dbo.customers);
+  RETURN @n;
+END;</code></pre></section></div>
+<aside class="ra-note">The restriction is specific to side-effecting expressions and writes. Built-ins such as CURRENT_TIMESTAMP are allowed even though their results vary over time.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Function example: Product price category" data-group="Stored routines" data-source-slide="12">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Function example: Product price category</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.price_category(@product_id int)
+RETURNS char(1)
+AS
+BEGIN
+  DECLARE @price decimal(10,2) =
+    (SELECT list_price FROM dbo.products WHERE product_id = @product_id);
+  RETURN CASE WHEN @price IS NULL THEN NULL
+              WHEN @price &lt; 100 THEN &#x27;A&#x27;
+              WHEN @price &lt; 1000 THEN &#x27;B&#x27;
+              ELSE &#x27;C&#x27; END;
+END;</code></pre>
+<pre class="ra-code"><code>SELECT product_name, list_price FROM dbo.products
+WHERE dbo.price_category(product_id) = &#x27;A&#x27;;</code></pre></div></article>
+</template>
+<template data-slide lang="en" data-title="Stored procedures" data-group="Stored routines" data-source-slide="13">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Stored procedures</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Parameters</h3><p>Supply values when calling the procedure. Use OUTPUT parameters to pass values back to the caller.</p></section>
+<section class="ra-card"><h3>Execution</h3><p>A procedure may read and write tables, call other procedures, return result sets and report an integer status.</p></section></div>
+<pre class="ra-code"><code>CREATE PROCEDURE dbo.example
+  @input int, @result int OUTPUT
+AS
+BEGIN
+  SET @result = @input * 2;
+END;</code></pre></div></article>
+</template>
+<template data-slide lang="en" data-title="Procedure example: Increase prices by category" data-group="Stored routines" data-source-slide="14">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Procedure example: Increase prices by category</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE PROCEDURE dbo.increasePricesByCategory
+  @category char(1), @percent decimal(6,2), @changed int OUTPUT
+AS
+BEGIN
+  UPDATE dbo.products
+  SET list_price = list_price * (1 + @percent / 100.0)
+  WHERE dbo.price_category(product_id) = @category;
+  SET @changed = @@ROWCOUNT;
+END;</code></pre>
+<pre class="ra-code"><code>DECLARE @number_of_prices int;
+EXEC dbo.increasePricesByCategory &#x27;A&#x27;, 10, @number_of_prices OUTPUT;
+PRINT @number_of_prices;</code></pre>
+<aside class="ra-note">Passing 10 means an increase of 10%. The output parameter reports the number of updated rows.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Partition sales with ABC analysis" data-group="ABC analysis with functions" data-source-slide="15">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Exercise: Partition sales with ABC analysis</h2><div class="ra-stack"><pre class="ra-code"><code>WITH Turnover AS (
+  SELECT c.customer_id, COALESCE(SUM(i.quantity * i.list_price *
+                                        (1 - i.discount)), 0) AS value
+  FROM dbo.customers AS c
+  LEFT JOIN dbo.orders AS o ON o.customer_id = c.customer_id
+  LEFT JOIN dbo.order_items AS i ON i.order_id = o.order_id
+  GROUP BY c.customer_id
+), Running AS (
+  SELECT *, CAST(SUM(value) OVER () AS decimal(19,4)) AS total,
+         SUM(value) OVER (ORDER BY value DESC RANGE UNBOUNDED PRECEDING) AS cumulative
+  FROM Turnover
+)
+SELECT *, CASE WHEN cumulative &lt;= 0.80 * total THEN &#x27;A&#x27;
+               WHEN cumulative &lt;= 0.95 * total THEN &#x27;B&#x27; ELSE &#x27;C&#x27; END AS class
+FROM Running ORDER BY value DESC, customer_id;</code></pre>
+<aside class="ra-note">Here, equally ranked customers receive the same class. How can we package the calculation into reusable functions?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Choose the ABC helper functions" data-group="ABC analysis with functions" data-source-slide="16">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Exercise: Choose the ABC helper functions</h2><div class="ra-stack"><div class="ra-route"><span>Customer sales</span> <b aria-hidden="true">→</b> <span>Cumulative sales</span> <b aria-hidden="true">→</b> <span>Compare to A and B limits</span> <b aria-hidden="true">→</b> <span>Class</span></div>
+<pre class="ra-code"><code>SELECT customer_id, dbo.getCustomerClassification(customer_id) AS class
+FROM dbo.customers;</code></pre>
+<aside class="ra-note">Design getCustomerSales, getCumulativeSales and getABCLevel first. Then call them from getCustomerClassification.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="ABC helper: Calculate one customer’s sales" data-group="ABC analysis with functions" data-source-slide="17">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>ABC helper: Calculate one customer’s sales</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCustomerSales(@customer_id int)
+RETURNS decimal(19,4)
+AS
+BEGIN
+  RETURN (SELECT COALESCE(SUM(i.quantity * i.list_price * (1 - i.discount)), 0)
+          FROM dbo.orders AS o
+          JOIN dbo.order_items AS i ON i.order_id = o.order_id
+          WHERE o.customer_id = @customer_id);
+END;</code></pre>
+<aside class="ra-note">A customer without order items has zero sales.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="ABC helper: Find the sales threshold" data-group="ABC analysis with functions" data-source-slide="18">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>ABC helper: Find the sales threshold</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getABCLevel(@level char(1))
+RETURNS decimal(19,6)
+AS
+BEGIN
+  DECLARE @fraction decimal(3,2) = CASE @level
+    WHEN &#x27;A&#x27; THEN 0.80 WHEN &#x27;B&#x27; THEN 0.95 WHEN &#x27;C&#x27; THEN 1.00 END;
+  RETURN (SELECT @fraction * CAST(COALESCE(
+            SUM(i.quantity * i.list_price * (1 - i.discount)), 0) AS decimal(19,4))
+          FROM dbo.orders AS o
+          JOIN dbo.order_items AS i ON i.order_id = o.order_id
+          WHERE o.customer_id IS NOT NULL);
+END;</code></pre>
+<aside class="ra-note">A and B use 80% and 95% of the same customer sales total.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="ABC helper: Calculate cumulative sales" data-group="ABC analysis with functions" data-source-slide="19">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>ABC helper: Calculate cumulative sales</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCumulativeSales(@customer_id int)
+RETURNS decimal(19,4)
+AS
+BEGIN
+  DECLARE @minimum decimal(19,4) = dbo.getCustomerSales(@customer_id);
+  RETURN (SELECT SUM(sales.value)
+          FROM dbo.customers AS c
+          CROSS APPLY (VALUES (dbo.getCustomerSales(c.customer_id))) AS sales(value)
+          WHERE sales.value &gt;= @minimum);
+END;</code></pre>
+<aside class="ra-note">Include all customers with the same or larger values, so ties are treated as a group.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="ABC helper: Return the classification" data-group="ABC analysis with functions" data-source-slide="20">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>ABC helper: Return the classification</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE FUNCTION dbo.getCustomerClassification(@customer_id int)
+RETURNS char(1)
+AS
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM dbo.customers WHERE customer_id = @customer_id)
+    RETURN NULL;
+
+  DECLARE @sum decimal(19,4) = dbo.getCumulativeSales(@customer_id);
+  RETURN CASE WHEN @sum &lt;= dbo.getABCLevel(&#x27;A&#x27;) THEN &#x27;A&#x27;
+              WHEN @sum &lt;= dbo.getABCLevel(&#x27;B&#x27;) THEN &#x27;B&#x27;
+              ELSE &#x27;C&#x27; END;
+END;</code></pre>
+<aside class="ra-note">The helpers illustrate decomposition into routines. For a full report, the set-based query calculates classifications together.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="A cursor iterates over a query result" data-group="Cursors" data-source-slide="21">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>A cursor iterates over a query result</h2><div class="ra-stack"><p>A cursor steps through individual rows and assigns column values to local variables.</p>
+<pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
+  SELECT product_name, list_price
+  FROM dbo.products ORDER BY list_price, product_id;</code></pre>
+<div class="ra-route"><span>DECLARE</span> <b aria-hidden="true">→</b> <span>OPEN</span> <b aria-hidden="true">→</b> <span>FETCH</span> <b aria-hidden="true">→</b> <span>CLOSE</span> <b aria-hidden="true">→</b> <span>DEALLOCATE</span></div>
+<aside class="ra-note">Use a set-based query when the operation can be expressed over the whole result.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · declare it" data-group="Cursors" data-source-slide="22">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · declare it</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
+  SELECT product_name, list_price
+  FROM dbo.products ORDER BY list_price, product_id;</code></pre>
+<aside class="ra-note">The cursor name does not begin with @. Its SELECT specifies the result and an explicit, stable order.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · open it" data-group="Cursors" data-source-slide="23">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · open it</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
+  SELECT product_name, list_price
+  FROM dbo.products ORDER BY list_price, product_id;
+OPEN product_cursor;</code></pre>
+<aside class="ra-note">OPEN makes the cursor ready for fetching.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · fetch the first row" data-group="Cursors" data-source-slide="24">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · fetch the first row</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
+  SELECT product_name, list_price
+  FROM dbo.products ORDER BY list_price, product_id;
+OPEN product_cursor;
+DECLARE @name varchar(255), @price decimal(10,2);
+FETCH NEXT FROM product_cursor INTO @name, @price;</code></pre>
+<aside class="ra-note">FETCH NEXT copies the values into local variables in the same order as the SELECT columns.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · process every row" data-group="Cursors" data-source-slide="25">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Cursor walkthrough · process every row</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
+  SELECT product_name, list_price
+  FROM dbo.products ORDER BY list_price, product_id;
+OPEN product_cursor;
+DECLARE @name varchar(255), @price decimal(10,2);
+FETCH NEXT FROM product_cursor INTO @name, @price;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+  PRINT CONCAT(@name, &#x27; costs &#x27;, @price);
+  FETCH NEXT FROM product_cursor INTO @name, @price;
+END;</code></pre>
+<aside class="ra-note">@@FETCH_STATUS = 0 means the most recent fetch succeeded. Fetch again before revisiting the condition.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · release the resources" data-group="Cursors" data-source-slide="26">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Cursor walkthrough · release the resources</h2><div class="ra-stack"><pre class="ra-code"><code>DECLARE product_cursor CURSOR LOCAL FAST_FORWARD FOR
+  SELECT product_name, list_price
+  FROM dbo.products ORDER BY list_price, product_id;
+OPEN product_cursor;
+DECLARE @name varchar(255), @price decimal(10,2);
+FETCH NEXT FROM product_cursor INTO @name, @price;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+  PRINT CONCAT(@name, &#x27; costs &#x27;, @price);
+  FETCH NEXT FROM product_cursor INTO @name, @price;
+END;
+CLOSE product_cursor;
+DEALLOCATE product_cursor;</code></pre>
+<aside class="ra-note">CLOSE ends the active result. DEALLOCATE releases the cursor reference.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Cursor walkthrough · supported directions" data-group="Cursors" data-source-slide="27">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Cursor walkthrough · supported directions</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>FETCH options</caption><thead><tr><th scope="col">Option</th><th scope="col">Position</th></tr></thead><tbody><tr><td>NEXT / PRIOR</td><td>Next or preceding row</td></tr><tr><td>FIRST / LAST</td><td>Start or end of the result</td></tr><tr><td>ABSOLUTE n</td><td>Position from the start or end</td></tr><tr><td>RELATIVE n</td><td>Offset from the current row</td></tr></tbody></table></div>
+<pre class="ra-code"><code>FETCH NEXT FROM product_cursor INTO @name, @price;</code></pre>
+<aside class="ra-note">The example is FAST_FORWARD and uses NEXT. The other directions require a cursor that supports scrolling.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Two ways to organize the fetch loop" data-group="Cursors" data-source-slide="28">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Two ways to organize the fetch loop</h2><div class="ra-stack"><p>Declare and open a cursor over customer_id first.</p>
+<div class="ra-layout ra-layout--two"><section class="ra-card"><h3>Fetch before and inside the loop</h3><pre class="ra-code"><code>FETCH NEXT FROM a_cursor INTO @id;
+WHILE @@FETCH_STATUS = 0
+BEGIN
+  -- Use @id.
+  FETCH NEXT FROM a_cursor INTO @id;
+END;</code></pre></section>
+<section class="ra-card"><h3>Fetch once in each iteration</h3><pre class="ra-code"><code>WHILE 1 = 1
+BEGIN
+  FETCH NEXT FROM a_cursor INTO @id;
+  IF @@FETCH_STATUS &lt;&gt; 0 BREAK;
+  -- Use @id.
+END;</code></pre></section></div>
+<aside class="ra-note">Close and deallocate the cursor after either loop.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Triggers" data-group="Triggers" data-source-slide="29" data-source-hidden="true">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Triggers</h2><div class="ra-stack"><aside class="ra-note">Run a rule automatically when a data change occurs.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="What is a trigger?" data-group="Triggers" data-source-slide="30">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>What is a trigger?</h2><div class="ra-stack"><p>A DML trigger is registered on a table or view and runs automatically for a defined data modification event.</p>
+<div class="ra-route"><span>Event</span> <b aria-hidden="true">→</b> <span>Condition</span> <b aria-hidden="true">→</b> <span>Action</span></div>
+<div class="ra-layout ra-layout--three"><section class="ra-card"><h3>Integrity</h3><p>Apply rules involving several rows or tables.</p></section>
+<section class="ra-card"><h3>Auditing</h3><p>Record the previous or new values when a change occurs.</p></section>
+<section class="ra-card"><h3>Propagation</h3><p>Update related data when the event requires it.</p></section></div></div></article>
+</template>
+<template data-slide lang="en" data-title="Example: Check a required delivery date" data-group="Triggers" data-source-slide="31">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Example: Check a required delivery date</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE TRIGGER dbo.DeliveryInFuture ON dbo.orders
+INSTEAD OF INSERT AS
+BEGIN
+  SET NOCOUNT ON;
+  IF EXISTS (SELECT 1 FROM inserted WHERE required_date &lt; order_date)
+    THROW 50001, &#x27;Required date cannot precede the order date.&#x27;, 1;
+
+  INSERT INTO dbo.orders
+    (customer_id, order_status, order_date, required_date, shipped_date, store_id, staff_id)
+  SELECT customer_id, order_status, order_date, required_date, shipped_date, store_id, staff_id
+  FROM inserted;
+END;</code></pre>
+<aside class="ra-note">Check the entire statement. How would you also reject a required date that precedes a recorded shipment date?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="When a trigger runs" data-group="Triggers" data-source-slide="32">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>When a trigger runs</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><section class="ra-card"><h3>INSTEAD OF</h3><p>Run in place of the attempted INSERT, UPDATE or DELETE. Use inserted and deleted to inspect the proposed changes.</p></section>
+<section class="ra-card"><h3>AFTER</h3><p>Run after the triggering statement and constraint checks succeed, within the transaction.</p></section></div>
+<aside class="ra-note">SQL Server supports AFTER DML triggers on tables. INSTEAD OF triggers also support views, subject to view restrictions.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="The inserted table" data-group="Triggers" data-source-slide="33">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>The inserted table</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>New row versions</caption><thead><tr><th scope="col">Timing</th><th scope="col">INSERT</th><th scope="col">UPDATE</th><th scope="col">DELETE</th></tr></thead><tbody><tr><td>INSTEAD OF</td><td>Proposed inserted rows</td><td>Proposed new versions</td><td>Empty</td></tr><tr><td>AFTER</td><td>Newly inserted rows</td><td>New versions after update</td><td>Empty</td></tr></tbody></table></div>
+<aside class="ra-note">A single INSERT or UPDATE can affect many rows. Read inserted as a set.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="The deleted table" data-group="Triggers" data-source-slide="34">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>The deleted table</h2><div class="ra-stack"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Old row versions</caption><thead><tr><th scope="col">Timing</th><th scope="col">INSERT</th><th scope="col">UPDATE</th><th scope="col">DELETE</th></tr></thead><tbody><tr><td>INSTEAD OF</td><td>Empty</td><td>Old versions targeted by update</td><td>Rows targeted for deletion</td></tr><tr><td>AFTER</td><td>Empty</td><td>Versions before update</td><td>Rows just deleted</td></tr></tbody></table></div>
+<aside class="ra-note">For an UPDATE, use the primary key to relate the previous and new versions when that key is unchanged.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Rollback from an AFTER trigger" data-group="Triggers" data-source-slide="35">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Rollback from an AFTER trigger</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE TRIGGER dbo.no_negative_prices ON dbo.products
+AFTER INSERT, UPDATE AS
+BEGIN
+  IF EXISTS (SELECT 1 FROM inserted WHERE list_price &lt; 0)
+  BEGIN
+    ROLLBACK TRANSACTION;
+    THROW 50002, &#x27;A price cannot be negative.&#x27;, 1;
+  END;
+END;</code></pre>
+<aside class="ra-note">Rollback ends the active transaction and can undo earlier statements in it too. A CHECK constraint is simpler for this single-row rule.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Exercise: Archive every deleted product" data-group="Triggers" data-source-slide="36">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Exercise: Archive every deleted product</h2><div class="ra-stack"><p>Create a trigger that copies each deleted product into the archive, including the brand and category names.</p>
+<pre class="ra-code"><code>CREATE TABLE dbo.old_products (
+  product_name varchar(255) NOT NULL,
+  brand_name varchar(255) NOT NULL,
+  category_name varchar(255) NOT NULL,
+  model_year smallint NOT NULL,
+  list_price decimal(10,2) NOT NULL
+);</code></pre>
+<aside class="ra-note">Consider what happens when one DELETE statement removes several products.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Solution: Archive every deleted product" data-group="Triggers" data-source-slide="37">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Solution: Archive every deleted product</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE TRIGGER dbo.backup_products ON dbo.products
+AFTER DELETE AS
+BEGIN
+  SET NOCOUNT ON;
+  INSERT INTO dbo.old_products
+    (product_name, brand_name, category_name, model_year, list_price)
+  SELECT p.product_name, b.brand_name, c.category_name, p.model_year, p.list_price
+  FROM deleted AS p
+  JOIN dbo.brands AS b ON p.brand_id = b.brand_id
+  JOIN dbo.categories AS c ON p.category_id = c.category_id;
+END;</code></pre>
+<aside class="ra-note">The single INSERT … SELECT archives every row from deleted. If the triggering transaction is rolled back, its archive writes roll back too.</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Exercise: One favourite food per animal" data-group="Triggers" data-source-slide="38">
+<article class="slide-content ra-slide lecture-slide as3-slide"><h2>Exercise: One favourite food per animal</h2><div class="ra-stack"><div class="ra-layout ra-layout--two"><div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Animals</caption><thead><tr><th scope="col">name</th><th scope="col">birthday</th><th scope="col">weight</th></tr></thead><tbody><tr><td>ape</td><td>2009-03-01</td><td>40</td></tr><tr><td>rino</td><td>2001-12-24</td><td>870</td></tr></tbody></table></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Food</caption><thead><tr><th scope="col">name</th><th scope="col">kcal_per_100g</th></tr></thead><tbody><tr><td>chips</td><td>500</td></tr><tr><td>watermelon</td><td>80</td></tr><tr><td>peanut</td><td>350</td></tr></tbody></table></div></div>
+<div class="ra-table-frame"><table class="ra-table ra-table--compact"><caption>Eats · primary key (animal_name, food_name)</caption><thead><tr><th scope="col">animal_name</th><th scope="col">food_name</th><th scope="col">is_favourite</th></tr></thead><tbody><tr class="ra-row-mark"><td>ape</td><td>chips</td><td>1</td></tr><tr class="ra-row-mark"><td>rino</td><td>watermelon</td><td>1</td></tr><tr><td>ape</td><td>peanut</td><td>0</td></tr></tbody></table></div>
+<aside class="ra-note">Reject an INSERT or UPDATE that would give an animal two favourites. How would the test change if every animal must have a favourite?</aside></div></article>
+</template>
+<template data-slide lang="en" data-title="Solution: Reject a second favourite" data-group="Triggers" data-source-slide="39">
+<article class="slide-content ra-slide lecture-slide as3-slide lecture-compact"><h2>Solution: Reject a second favourite</h2><div class="ra-stack"><pre class="ra-code"><code>CREATE TRIGGER dbo.only_one_favourite_food ON dbo.eats
+AFTER INSERT, UPDATE AS
+BEGIN
+  IF EXISTS (
+    SELECT e.animal_name FROM dbo.eats AS e
+    WHERE e.is_favourite = 1
+      AND e.animal_name IN (SELECT animal_name FROM inserted)
+    GROUP BY e.animal_name HAVING COUNT(*) &gt; 1
+  )
+    THROW 50003, &#x27;An animal can have at most one favourite.&#x27;, 1;
+END;</code></pre>
+<aside class="ra-note">For a concurrency-safe declarative rule, use a unique filtered index on Eats(animal_name) WHERE is_favourite = 1.</aside></div></article>
+</template>
+</body>
+</html>

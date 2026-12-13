@@ -1,5 +1,7 @@
 # Kapitel 01 · Introduction · Umsetzungsplan
 
+**Umgesetzt:** Die 21 nativen HTML-Folien sind im Manifest registriert. Die Ausgangslage und die Spalte „Heute“ dokumentieren den Stand vor der Überarbeitung.
+
 Die Spalte **Heute** bezieht sich auf die aktuelle Browserpräsentation mit 29 Folien. Die **SVG-Nummer** ist die Nummer aus der ursprünglichen PowerPoint-Datei. **Neu** ist die geplante Position nach dem Kürzen und Umbauen. Die neuen Folien werden auf Englisch im [gemeinsamen Foliendesign](FOLIEN-DESIGN.md) umgesetzt.
 
 ## Ausgangsstand

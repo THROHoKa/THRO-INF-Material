@@ -113,7 +113,10 @@ document.addEventListener("reset", (event) => {
   const form = event.target.closest("[data-sql-form]");
   if (!form) return;
   const demo = form.closest(".sql-demo");
-  const example = document.querySelector("template[data-sql-example]").content;
+  const examples = document.querySelectorAll("template[data-sql-example]");
+  const key = form.dataset.sqlExample || "";
+  const example = [...examples].find((template) => template.dataset.sqlExample === key)?.content;
+  if (!example) return;
   const feedback = demo.querySelector("[data-sql-feedback]");
   feedback.removeAttribute("data-error");
   feedback.textContent = example.querySelector("[data-sql-feedback]").textContent;

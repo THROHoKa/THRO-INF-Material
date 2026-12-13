@@ -13,6 +13,7 @@ for (const template of document.querySelectorAll("template[data-slide]")) {
     text: [...content.querySelectorAll("h2, h3, p, li, th, td, dt, dd, pre, .slide-callout")]
       .map((element) => element.textContent.trim()).join("\n"),
     group: template.dataset.group || previous?.group,
+    skipInPresentation: template.hasAttribute("data-source-hidden"),
     revealSteps: Math.max(0, ...[...content.querySelectorAll("[data-reveal-step]")]
       .map((element) => Number(element.dataset.revealStep))),
     template,
@@ -33,9 +34,20 @@ const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const narrowLayout = matchMedia("(max-width: 800px)");
 
 const number = (index) => String(index + 1).padStart(2, "0");
+
+function adjacentPresentationSlide(index, direction) {
+  for (let target = index + direction; target >= 0 && target < slides.length; target += direction) {
+    if (!slides[target].skipInPresentation) return target;
+  }
+  return -1;
+}
+
+function indexedTitle(slide) {
+  return slide.skipInPresentation ? slide.title + " · Zusatzfolie" : slide.title;
+}
 const fromHash = () => {
   const match = /^#folie-(\d+)$/.exec(location.hash);
-  return match && Number(match[1]) >= 1 && Number(match[1]) <= slides.length ? Number(match[1]) - 1 : 0;
+  return match && Number(match[1]) >= 1 && Number(match[1]) <= slides.length ? Number(match[1]) - 1 : Math.max(0, adjacentPresentationSlide(-1, 1));
 };
 let current = fromHash();
 let mode = "present";
@@ -110,7 +122,9 @@ function advanceReveal(direction) {
 }
 
 function moveSlide(direction) {
-  if (!advanceReveal(direction)) navigate(current + direction, { revealAtEnd: direction < 0 });
+  if (advanceReveal(direction)) return;
+  const target = adjacentPresentationSlide(current, direction);
+  if (target >= 0) navigate(target, { revealAtEnd: direction < 0 });
 }
 
 function fitSlide() {
@@ -161,8 +175,8 @@ function updateChrome(announce = false) {
   byId("counter").textContent = (current + 1) + " / " + slides.length;
   byId("progress").style.transform = "scaleX(" + (current + 1) / slides.length + ")";
   if (announce) byId("announcement").textContent = "Folie " + (current + 1) + " von " + slides.length;
-  previous.disabled = current === 0 && revealStep === 0;
-  next.disabled = current === slides.length - 1 && revealStep === (slide.revealSteps || 0);
+  previous.disabled = revealStep === 0 && adjacentPresentationSlide(current, -1) < 0;
+  next.disabled = revealStep === (slide.revealSteps || 0) && adjacentPresentationSlide(current, 1) < 0;
   for (const [index, button] of indexButtons.entries()) {
     if (!button) continue;
     if (index === current) button.setAttribute("aria-current", "true");
@@ -190,7 +204,7 @@ function renderIndex() {
     const button = document.createElement("button");
     button.type = "button";
     const label = document.createElement("span");
-    label.textContent = slide.title;
+    label.textContent = indexedTitle(slide);
     label.lang = slide.template?.lang || "en";
     const order = document.createElement("span");
     order.textContent = number(index);
@@ -221,7 +235,7 @@ function buildReader() {
     heading.lang = slide.template?.lang || "en";
     const order = document.createElement("span");
     order.textContent = number(index);
-    heading.append(order, slide.title);
+    heading.append(order, indexedTitle(slide));
     card.append(heading, makeSlide(slide, true));
     if (slide.template) {
       fragment.append(card);
@@ -395,7 +409,9 @@ document.addEventListener("keydown", (event) => {
     moveSlide(directions[event.key]);
   } else if (event.key === "Home" || event.key === "End") {
     event.preventDefault();
-    navigate(event.key === "Home" ? 0 : slides.length - 1);
+    const target = event.key === "Home" ? adjacentPresentationSlide(-1, 1) :
+      adjacentPresentationSlide(slides.length, -1);
+    if (target >= 0) navigate(target);
   }
 });
 

@@ -40,8 +40,8 @@ Kopiere `slides/_template/` in einen eigenen Ordner unter `slides/` und ersetze 
 - Die Foliensätze verlinken `../theme.css`, `../player.js` und die gemeinsamen Grafiken unter `../assets/`. Gib für die Offline-Nutzung und die Veröffentlichung den Verzeichnisbaum ab `slides/` mit diesen relativen Pfaden weiter.
 - Die Vorlage zeigt das optionale Titelfoto dezent am rechten Rand. Entferne das markierte Fotoelement, wenn du einen Kapitelstart ohne Foto möchtest.
 - Die Agenda verwendet `agenda`, das Bildraster `image-gallery`. Für verlinkte Bilder enthält der Kartenlink das Bild und einen Text mit `image-gallery__label`. Für reine Abbildungen kann stattdessen `figure` mit `figcaption` verwendet werden. Die Klasse `image-gallery__contain` passt Diagramme proportional in das Bildraster ein, sodass sie vollständig sichtbar sind.
-- Introduction nutzt die gemeinsame Gestaltung für Titelfolie, Tabellenbeispiel, Datenbankvorteile, Player und Skript. Die übrigen Folien werden aus den lokalen SVG-Exporten unter `slides/01_Introduction/original/` angezeigt.
-- Kapitel 02 liegt als 36 englischsprachige HTML-Folien unter `slides/02_Relational_Algebra/`. Die 36 SVG-Exporte zur Original-PowerPoint liegen im gleichnamigen Ordner neben der PPTX. Die Formeln auf den HTML-Folien sind lokal eingebundenes MathML.
+- Die zwölf PowerPoint-Foliensätze liegen als englischsprachige HTML-Folien vor. Kapitel 1 enthält 21 Folien gemäß dem [Kapitelplan](Kapitel-01-Umsetzungsplan.md). Kapitel 2 enthält 36 Folien mit lokalem MathML. Die Kapitelübersicht und die fachlichen Änderungen stehen im [Umsetzungsplan](UMSETZUNGSPLAN-FOLIEN.md).
+- Ausgeblendete Originalfolien können mit `data-source-hidden="true"` als Zusatzfolien erhalten bleiben. Die Vortragsnavigation überspringt sie. Übersicht, Direktlink, Skript und Druck enthalten sie weiterhin.
 
 ## Einbindung ins SQL Lab
 
