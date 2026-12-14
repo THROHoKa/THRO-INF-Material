@@ -1,5 +1,13 @@
 "use strict";
 
+if (!document.querySelector('link[rel="icon"]')) {
+  const favicon = document.createElement("link");
+  favicon.rel = "icon";
+  favicon.type = "image/svg+xml";
+  favicon.href = new URL("assets/favicon.svg", document.currentScript.src).href;
+  document.head.append(favicon);
+}
+
 // SQL and the T-SQL and PostgreSQL syntax used in the lecture.
 const sqlKeywords = new Set(`
   ADD AFTER ALL ALTER ALWAYS AND ANY AS ASC ASSERTION AUTHORIZATION BEFORE BEGIN BETWEEN BIGINT BINARY BIT BOOLEAN BREAK

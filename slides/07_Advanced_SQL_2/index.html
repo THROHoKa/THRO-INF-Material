@@ -114,7 +114,7 @@ WHERE o.value BETWEEN a.value * 0.9 AND a.value * 1.1;</code></pre>
 <aside class="ra-note">Both branches need the same order-value calculation. A CTE lets the two branches share its definition.</aside></div></article>
 </template>
 <template data-slide lang="en" data-title="Exercise: ABC analysis" data-group="Named queries" data-source-slide="5">
-<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Exercise: ABC analysis</h2><div class="ra-stack"><p>Classify customers by contribution to total sales. Sort them by revenue and use cumulative shares.</p>
+<article class="slide-content ra-slide lecture-slide as2-slide"><h2>Exercise: ABC analysis</h2><div class="ra-stack"><p>Classify BikeStore customers by their share of sales. Include all orders and use order-line prices after discounts. Sort customers by revenue and use cumulative shares.</p>
 <div class="ra-route"><span>Customers</span> <b aria-hidden="true">→</b> <span>Orders</span> <b aria-hidden="true">→</b> <span>Order items</span> <b aria-hidden="true">→</b> <span>Revenue per customer</span></div>
 <div class="ra-layout ra-layout--three"><section class="ra-card"><h3>A</h3><p>The customers contributing roughly the first 80% of sales.</p></section>
 <section class="ra-card"><h3>B</h3><p>The customers contributing the next 15%.</p></section>
